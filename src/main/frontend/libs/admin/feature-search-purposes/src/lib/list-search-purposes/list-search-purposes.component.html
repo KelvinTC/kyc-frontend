@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-block">
+      <h3>
+        <cds-icon shape="cog" size="28"></cds-icon> Parameters
+    </h3>
+      <br />
+      <span> Search Purposes  </span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-block">
+      <clr-button-group>
+        <clr-button class="btn btn-sm" (click)="isCreate = true"
+          ><cds-icon shape="plus"></cds-icon>&nbsp;Create</clr-button
+        >
+        <clr-button class="btn btn-sm" (click)="refresh(true)"
+          ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+        >
+      </clr-button-group>
+      <br />
+      <div class="limit-height">
+        <kyc-search-purposes-list-ui
+          [entitiesList]="entityFacade.allSearchPurposes$ | async"
+          [total]="entityFacade.totalEntities$ | async"
+          [loading]="entityFacade.loading$ | async"
+          [placeholderMessage]="placeholderMessage"
+          (updatedState)="getEntityList()"
+          (updateSelected)="updateEntity($event)"
+          (deleteSelected)="deleteEntity($event)"
+        ></kyc-search-purposes-list-ui>
+      </div>
+    </div>
+  </div>
+
+<kyc-create-search-purpose
+  *ngIf="isCreate"
+  (closeModal)="refresh($event)"
+></kyc-create-search-purpose>
+
+<kyc-update-search-purpose
+  *ngIf="isUpdate"
+  [selectedEntity]="selectedEntity"
+  (closeModal)="refresh($event)"
+></kyc-update-search-purpose>
+
+<kyc-delete-search-purpose
+  *ngIf="isDelete"
+  [selectedEntity]="selectedEntity"
+  (closeModal)="refresh($event)"
+></kyc-delete-search-purpose>
+

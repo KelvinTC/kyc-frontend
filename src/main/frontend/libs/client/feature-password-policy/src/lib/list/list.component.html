@@ -1,0 +1,7 @@
+
+  
+  <kyc-password-policy-form-client
+  [btnState$]="passwordPolicyFacade.btnState$"
+  [passwordPolicy]="passwordPolicyFacade.selectedPasswordPolicy$ | async"
+  (formValue)="updatePasswordPolicy($event)"
+></kyc-password-policy-form-client>

@@ -1,0 +1,58 @@
+<div class="limit-height">
+    <clr-datagrid [clrDgLoading]="loading" (clrDgRefresh)="updatedState.emit($event)">
+        <clr-dg-column [clrDgField]="'date'">Date</clr-dg-column>
+        <clr-dg-column [clrDgField]="'fullName'">Name</clr-dg-column>
+        <clr-dg-column >ID/Passport</clr-dg-column>
+        <clr-dg-column [clrDgField]="'dob'">D.O.B</clr-dg-column>
+        <clr-dg-column [clrDgField]="'gender'">Gender</clr-dg-column>
+        <clr-dg-column [clrDgField]="'dateCreated'">Date Created</clr-dg-column>
+        <clr-dg-column [clrDgField]="'score'">Score</clr-dg-column>
+        <clr-dg-column [clrDgField]="'status'">Status</clr-dg-column>
+
+
+        <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+
+        <clr-dg-row *ngFor="let fcb of fcbList" [clrDgItem]="fcb">
+            <clr-dg-action-overflow>
+                <button class="action-item" (click)="viewSelected.emit(fcb)">
+                    View More
+                </button>
+
+            </clr-dg-action-overflow>
+            <clr-dg-cell
+        >{{ fcb?.date  }} <span *ngIf="!fcb?.date">-</span></clr-dg-cell
+      >
+            <clr-dg-cell>{{ fcb?.fullName }}</clr-dg-cell>
+            <clr-dg-cell>{{ fcb?.nationalID }}</clr-dg-cell>
+            <clr-dg-cell>{{ fcb?.dob }}</clr-dg-cell>
+            
+            <clr-dg-cell>{{ fcb?.gender }}
+                <span *ngIf="!fcb?.gender">-</span>
+            </clr-dg-cell>
+            <clr-dg-cell>{{ fcb?.dateCreated | date }}
+                <span *ngIf="!fcb?.dateCreated">-</span>
+            </clr-dg-cell>
+            <clr-dg-cell>{{ fcb?.score }}
+                <span *ngIf="!fcb?.Score">-</span>
+            </clr-dg-cell>
+            <clr-dg-cell>{{ fcb?.status }}
+                <span *ngIf="!fcb?.status">-</span>
+            </clr-dg-cell>
+        </clr-dg-row>
+
+        <clr-dg-detail *clrIfDetail="let detail">
+            <clr-dg-detail-header>Fcb Search Details</clr-dg-detail-header>
+            <clr-dg-detail-body>
+              <kyc-fcb-list-detail-view
+              [fcb]="detail"
+              ></kyc-fcb-list-detail-view>
+            </clr-dg-detail-body>
+          </clr-dg-detail>
+
+        <clr-dg-footer *ngIf="total > 0">
+            {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+            {{ total }} Results
+            <clr-dg-pagination #pagination [clrDgTotalItems]="total"></clr-dg-pagination>
+        </clr-dg-footer>
+    </clr-datagrid>
+</div>

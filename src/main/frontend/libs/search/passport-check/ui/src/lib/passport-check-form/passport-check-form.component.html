@@ -1,0 +1,126 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+  <h3 class="modal-title">{{ title }}</h3>
+  <div class="modal-body">
+    <form clrForm [formGroup]="passportCheckForm" clrLayout="vertical">
+      <clr-input-container>
+        <label>Given Name</label>
+        <input
+          clrInput
+          type="text"
+          name="givenName"
+          formControlName="givenName"
+          size="45"
+        />
+        <clr-control-error>Field is required</clr-control-error>
+      </clr-input-container>
+
+      <clr-input-container>
+        <label>Last Name</label>
+        <input
+          clrInput
+          type="text"
+          name="lastName"
+          formControlName="lastName"
+          size="45"
+        />
+        <clr-control-error>Field is required</clr-control-error>
+      </clr-input-container>
+
+      <clr-select-container>
+        <label>Gender</label>
+        <select clrSelect name="gender" formControlName="gender" required>
+          <option value="" selected disabled>Select Gender</option>
+          <option *ngFor="let gender of gendersList" [value]="gender">
+            {{ formatText(gender) | titlecase }}
+          </option>
+        </select>
+        <clr-control-error>This field is required!</clr-control-error>
+      </clr-select-container>
+
+      <clr-date-container>
+        <label>Date Of Birth</label>
+        <input
+          type="date"
+          clrDate
+          name="dateOfBirth"
+          formControlName="dateOfBirth"
+        />
+      </clr-date-container>
+
+      <clr-select-container>
+        <label>Issuing State</label>
+        <select
+          clrSelect
+          name="issuingState"
+          formControlName="issuingState"
+          required
+        >
+          <option value="" selected disabled>Select Issuing State</option>
+          <option
+            *ngFor="let country of countriesList | keyvalue"
+            [value]="country.key"
+          >
+            {{ formatText(country.value) | titlecase }}
+          </option>
+        </select>
+        <clr-control-error>This field is required!</clr-control-error>
+      </clr-select-container>
+
+      <clr-select-container>
+        <label>Nationality</label>
+        <select
+          clrSelect
+          name="nationality"
+          formControlName="nationality"
+          required
+        >
+          <option value="" selected disabled>Select Nationality</option>
+          <option
+            *ngFor="let country of countriesList | keyvalue"
+            [value]="country.key"
+          >
+            {{ formatText(country.value) | titlecase }}
+          </option>
+        </select>
+        <clr-control-error>This field is required!</clr-control-error>
+      </clr-select-container>
+
+      <clr-input-container>
+        <label>Identification Number</label>
+        <input
+          clrInput
+          type="text"
+          name="identificationNumber"
+          formControlName="identificationNumber"
+          size="45"
+        />
+        <clr-control-error>Field is required</clr-control-error>
+      </clr-input-container>
+
+      <clr-date-container>
+        <label>Date Of Expiry</label>
+        <input
+          type="date"
+          clrDate
+          name="dateOfExpiry"
+          formControlName="dateOfExpiry"
+        />
+      </clr-date-container>
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+      Cancel
+    </button>
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [clrLoading]="btnState$ | async"
+      (click)="submit()"
+      [disabled]="passportCheckForm.invalid"
+    >
+      Submit
+    </button>
+  </div>
+</clr-modal>

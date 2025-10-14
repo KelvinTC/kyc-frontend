@@ -1,0 +1,45 @@
+<div class="limit-height">
+    <clr-datagrid
+      [clrDgLoading]="loading"
+      (clrDgRefresh)="updatedState.emit($event)"
+    >
+    <clr-dg-column [clrDgField]="'createdDate'">Date</clr-dg-column>
+       <clr-dg-column [clrDgField]="'fileName'">File name</clr-dg-column>
+       <clr-dg-column [clrDgField]="'idFreq'">No. Of Records</clr-dg-column>
+      <clr-dg-column [clrDgField]="'createdBy'">Created By</clr-dg-column>
+      <clr-dg-column [clrDgField]="'createdDate'">Created Date</clr-dg-column>
+      <clr-dg-column [clrDgField]="'fileStatus'">Status</clr-dg-column>
+     
+  
+      <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+  
+      <clr-dg-row *clrDgItems="let eGov of eGovList" [clrDgItem]="eGov">
+        <clr-dg-action-overflow>
+          <button class="action-item" *ngIf="eGov.fileStatus === 'Successful'" (click)="updateSelected.emit(eGov)">
+            Download
+          </button>
+
+
+        </clr-dg-action-overflow>
+        <clr-dg-cell
+        >{{ eGov?.createdDate  }} <span *ngIf="!eGov?.createdDate">-</span></clr-dg-cell
+      >
+        <clr-dg-cell>{{ eGov?.fileName }} <span *ngIf="!eGov?.fileName">-</span></clr-dg-cell>
+        <clr-dg-cell>{{ eGov?.idFreq }} <span *ngIf="!eGov?.idFreq">-</span></clr-dg-cell>
+        <clr-dg-cell>{{ eGov?.createdBy }} <span *ngIf="!eGov?.createdBy">-</span></clr-dg-cell>
+        <clr-dg-cell>{{ eGov?.createdDate }} <span *ngIf="!eGov?.createdDate">-</span></clr-dg-cell>
+        <clr-dg-cell>{{ eGov?.fileStatus }} <span *ngIf="!eGov?.fileStatus">-</span></clr-dg-cell>
+
+        
+      </clr-dg-row>
+  
+      <clr-dg-footer *ngIf="total > 0">
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+        {{ pagination.totalItems }} Batches
+        <clr-dg-pagination
+          #pagination
+          [clrDgTotalItems]="total"
+        ></clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+  </div>

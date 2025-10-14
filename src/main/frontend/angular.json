@@ -1,0 +1,2345 @@
+{
+  "version": 1,
+  "projects": {
+    "admin-feature-audit-trail": {
+      "projectType": "library",
+      "root": "libs/admin/feature-audit-trail",
+      "sourceRoot": "libs/admin/feature-audit-trail/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-audit-trail"],
+          "options": {
+            "jestConfig": "libs/admin/feature-audit-trail/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-audit-trail/src/**/*.ts",
+              "libs/admin/feature-audit-trail/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-auth": {
+      "projectType": "library",
+      "root": "libs/admin/feature-auth",
+      "sourceRoot": "libs/admin/feature-auth/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-auth"],
+          "options": {
+            "jestConfig": "libs/admin/feature-auth/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-auth/src/**/*.ts",
+              "libs/admin/feature-auth/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-dashboard": {
+      "projectType": "library",
+      "root": "libs/admin/feature-dashboard",
+      "sourceRoot": "libs/admin/feature-dashboard/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-dashboard"],
+          "options": {
+            "jestConfig": "libs/admin/feature-dashboard/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-dashboard/src/**/*.ts",
+              "libs/admin/feature-dashboard/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-employer-industries": {
+      "projectType": "library",
+      "root": "libs/admin/feature-employer-industries",
+      "sourceRoot": "libs/admin/feature-employer-industries/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-employer-industries"],
+          "options": {
+            "jestConfig": "libs/admin/feature-employer-industries/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-employer-industries/src/**/*.ts",
+              "libs/admin/feature-employer-industries/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-groups": {
+      "projectType": "library",
+      "root": "libs/admin/feature-groups",
+      "sourceRoot": "libs/admin/feature-groups/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-groups"],
+          "options": {
+            "jestConfig": "libs/admin/feature-groups/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-groups/src/**/*.ts",
+              "libs/admin/feature-groups/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-loan-purposes": {
+      "projectType": "library",
+      "root": "libs/admin/feature-loan-purposes",
+      "sourceRoot": "libs/admin/feature-loan-purposes/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-loan-purposes"],
+          "options": {
+            "jestConfig": "libs/admin/feature-loan-purposes/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-loan-purposes/src/**/*.ts",
+              "libs/admin/feature-loan-purposes/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-marital-statuses": {
+      "projectType": "library",
+      "root": "libs/admin/feature-marital-statuses",
+      "sourceRoot": "libs/admin/feature-marital-statuses/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-marital-statuses"],
+          "options": {
+            "jestConfig": "libs/admin/feature-marital-statuses/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-marital-statuses/src/**/*.ts",
+              "libs/admin/feature-marital-statuses/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-my-account": {
+      "projectType": "library",
+      "root": "libs/admin/feature-my-account",
+      "sourceRoot": "libs/admin/feature-my-account/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-my-account"],
+          "options": {
+            "jestConfig": "libs/admin/feature-my-account/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-my-account/src/**/*.ts",
+              "libs/admin/feature-my-account/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-nationalities": {
+      "projectType": "library",
+      "root": "libs/admin/feature-nationalities",
+      "sourceRoot": "libs/admin/feature-nationalities/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-nationalities"],
+          "options": {
+            "jestConfig": "libs/admin/feature-nationalities/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-nationalities/src/**/*.ts",
+              "libs/admin/feature-nationalities/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-occuption-classes": {
+      "projectType": "library",
+      "root": "libs/admin/feature-occuption-classes",
+      "sourceRoot": "libs/admin/feature-occuption-classes/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-occuption-classes"],
+          "options": {
+            "jestConfig": "libs/admin/feature-occuption-classes/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-occuption-classes/src/**/*.ts",
+              "libs/admin/feature-occuption-classes/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-password-policy": {
+      "projectType": "library",
+      "root": "libs/admin/feature-password-policy",
+      "sourceRoot": "libs/admin/feature-password-policy/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-password-policy"],
+          "options": {
+            "jestConfig": "libs/admin/feature-password-policy/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-password-policy/src/**/*.ts",
+              "libs/admin/feature-password-policy/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-permissions": {
+      "projectType": "library",
+      "root": "libs/admin/feature-permissions",
+      "sourceRoot": "libs/admin/feature-permissions/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-permissions"],
+          "options": {
+            "jestConfig": "libs/admin/feature-permissions/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-permissions/src/**/*.ts",
+              "libs/admin/feature-permissions/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-property-densities": {
+      "projectType": "library",
+      "root": "libs/admin/feature-property-densities",
+      "sourceRoot": "libs/admin/feature-property-densities/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-property-densities"],
+          "options": {
+            "jestConfig": "libs/admin/feature-property-densities/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-property-densities/src/**/*.ts",
+              "libs/admin/feature-property-densities/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-property-ownerships": {
+      "projectType": "library",
+      "root": "libs/admin/feature-property-ownerships",
+      "sourceRoot": "libs/admin/feature-property-ownerships/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-property-ownerships"],
+          "options": {
+            "jestConfig": "libs/admin/feature-property-ownerships/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-property-ownerships/src/**/*.ts",
+              "libs/admin/feature-property-ownerships/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-salaries": {
+      "projectType": "library",
+      "root": "libs/admin/feature-salaries",
+      "sourceRoot": "libs/admin/feature-salaries/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-salaries"],
+          "options": {
+            "jestConfig": "libs/admin/feature-salaries/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-salaries/src/**/*.ts",
+              "libs/admin/feature-salaries/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-search-purposes": {
+      "projectType": "library",
+      "root": "libs/admin/feature-search-purposes",
+      "sourceRoot": "libs/admin/feature-search-purposes/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-search-purposes"],
+          "options": {
+            "jestConfig": "libs/admin/feature-search-purposes/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-search-purposes/src/**/*.ts",
+              "libs/admin/feature-search-purposes/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-shell": {
+      "projectType": "library",
+      "root": "libs/admin/feature-shell",
+      "sourceRoot": "libs/admin/feature-shell/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-shell"],
+          "options": {
+            "jestConfig": "libs/admin/feature-shell/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-shell/src/**/*.ts",
+              "libs/admin/feature-shell/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-tenants": {
+      "projectType": "library",
+      "root": "libs/admin/feature-tenants",
+      "sourceRoot": "libs/admin/feature-tenants/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-tenants"],
+          "options": {
+            "jestConfig": "libs/admin/feature-tenants/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-tenants/src/**/*.ts",
+              "libs/admin/feature-tenants/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-user-settings": {
+      "projectType": "library",
+      "root": "libs/admin/feature-user-settings",
+      "sourceRoot": "libs/admin/feature-user-settings/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-user-settings"],
+          "options": {
+            "jestConfig": "libs/admin/feature-user-settings/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-user-settings/src/**/*.ts",
+              "libs/admin/feature-user-settings/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "admin-feature-users": {
+      "projectType": "library",
+      "root": "libs/admin/feature-users",
+      "sourceRoot": "libs/admin/feature-users/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/admin/feature-users"],
+          "options": {
+            "jestConfig": "libs/admin/feature-users/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/admin/feature-users/src/**/*.ts",
+              "libs/admin/feature-users/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "audit-trail-data-access": {
+      "projectType": "library",
+      "root": "libs/audit-trail/data-access",
+      "sourceRoot": "libs/audit-trail/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/audit-trail/data-access"],
+          "options": {
+            "jestConfig": "libs/audit-trail/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/audit-trail/data-access/src/**/*.ts",
+              "libs/audit-trail/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "audit-trail-ui": {
+      "projectType": "library",
+      "root": "libs/audit-trail/ui",
+      "sourceRoot": "libs/audit-trail/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/audit-trail/ui"],
+          "options": {
+            "jestConfig": "libs/audit-trail/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/audit-trail/ui/src/**/*.ts",
+              "libs/audit-trail/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "auth-data-access": {
+      "projectType": "library",
+      "root": "libs/auth/data-access",
+      "sourceRoot": "libs/auth/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/auth/data-access"],
+          "options": {
+            "jestConfig": "libs/auth/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/auth/data-access/src/**/*.ts",
+              "libs/auth/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "auth-ui": {
+      "projectType": "library",
+      "root": "libs/auth/ui",
+      "sourceRoot": "libs/auth/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/auth/ui"],
+          "options": {
+            "jestConfig": "libs/auth/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/auth/ui/src/**/*.ts",
+              "libs/auth/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-audit-trail": {
+      "projectType": "library",
+      "root": "libs/client/feature-audit-trail",
+      "sourceRoot": "libs/client/feature-audit-trail/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-audit-trail"],
+          "options": {
+            "jestConfig": "libs/client/feature-audit-trail/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-audit-trail/src/**/*.ts",
+              "libs/client/feature-audit-trail/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-auth": {
+      "projectType": "library",
+      "root": "libs/client/feature-auth",
+      "sourceRoot": "libs/client/feature-auth/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-auth"],
+          "options": {
+            "jestConfig": "libs/client/feature-auth/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-auth/src/**/*.ts",
+              "libs/client/feature-auth/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-dashboard": {
+      "projectType": "library",
+      "root": "libs/client/feature-dashboard",
+      "sourceRoot": "libs/client/feature-dashboard/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-dashboard"],
+          "options": {
+            "jestConfig": "libs/client/feature-dashboard/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-dashboard/src/**/*.ts",
+              "libs/client/feature-dashboard/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-e-gov": {
+      "projectType": "library",
+      "root": "libs/client/feature-e-gov",
+      "sourceRoot": "libs/client/feature-e-gov/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-e-gov"],
+          "options": {
+            "jestConfig": "libs/client/feature-e-gov/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-e-gov/src/**/*.ts",
+              "libs/client/feature-e-gov/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-fbc": {
+      "projectType": "library",
+      "root": "libs/client/feature-fbc",
+      "sourceRoot": "libs/client/feature-fbc/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-fbc"],
+          "options": {
+            "jestConfig": "libs/client/feature-fbc/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-fbc/src/**/*.ts",
+              "libs/client/feature-fbc/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-my-account": {
+      "projectType": "library",
+      "root": "libs/client/feature-my-account",
+      "sourceRoot": "libs/client/feature-my-account/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-my-account"],
+          "options": {
+            "jestConfig": "libs/client/feature-my-account/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-my-account/src/**/*.ts",
+              "libs/client/feature-my-account/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-passport-check": {
+      "projectType": "library",
+      "root": "libs/client/feature-passport-check",
+      "sourceRoot": "libs/client/feature-passport-check/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-passport-check"],
+          "options": {
+            "jestConfig": "libs/client/feature-passport-check/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-passport-check/src/**/*.ts",
+              "libs/client/feature-passport-check/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-password-policy": {
+      "projectType": "library",
+      "root": "libs/client/feature-password-policy",
+      "sourceRoot": "libs/client/feature-password-policy/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-password-policy"],
+          "options": {
+            "jestConfig": "libs/client/feature-password-policy/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-password-policy/src/**/*.ts",
+              "libs/client/feature-password-policy/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-shell": {
+      "projectType": "library",
+      "root": "libs/client/feature-shell",
+      "sourceRoot": "libs/client/feature-shell/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-shell"],
+          "options": {
+            "jestConfig": "libs/client/feature-shell/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-shell/src/**/*.ts",
+              "libs/client/feature-shell/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "client-feature-world-check": {
+      "projectType": "library",
+      "root": "libs/client/feature-world-check",
+      "sourceRoot": "libs/client/feature-world-check/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/client/feature-world-check"],
+          "options": {
+            "jestConfig": "libs/client/feature-world-check/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/client/feature-world-check/src/**/*.ts",
+              "libs/client/feature-world-check/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "core": {
+      "projectType": "library",
+      "root": "libs/core",
+      "sourceRoot": "libs/core/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/core"],
+          "options": {
+            "jestConfig": "libs/core/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/core/src/**/*.ts",
+              "libs/core/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-employer-industries-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/employer-industries/data-access",
+      "sourceRoot": "libs/fcb/parameters/employer-industries/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/fcb/parameters/employer-industries/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/employer-industries/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/employer-industries/data-access/src/**/*.ts",
+              "libs/fcb/parameters/employer-industries/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-employer-industries-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/employer-industries/ui",
+      "sourceRoot": "libs/fcb/parameters/employer-industries/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/employer-industries/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/employer-industries/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/employer-industries/ui/src/**/*.ts",
+              "libs/fcb/parameters/employer-industries/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-loan-purposes-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/loan-purposes/data-access",
+      "sourceRoot": "libs/fcb/parameters/loan-purposes/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/loan-purposes/data-access"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/loan-purposes/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/loan-purposes/data-access/src/**/*.ts",
+              "libs/fcb/parameters/loan-purposes/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-loan-purposes-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/loan-purposes/ui",
+      "sourceRoot": "libs/fcb/parameters/loan-purposes/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/loan-purposes/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/loan-purposes/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/loan-purposes/ui/src/**/*.ts",
+              "libs/fcb/parameters/loan-purposes/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-marital-statuses-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/marital-statuses/data-access",
+      "sourceRoot": "libs/fcb/parameters/marital-statuses/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/fcb/parameters/marital-statuses/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/marital-statuses/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/marital-statuses/data-access/src/**/*.ts",
+              "libs/fcb/parameters/marital-statuses/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-marital-statuses-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/marital-statuses/ui",
+      "sourceRoot": "libs/fcb/parameters/marital-statuses/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/marital-statuses/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/marital-statuses/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/marital-statuses/ui/src/**/*.ts",
+              "libs/fcb/parameters/marital-statuses/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-nationalities-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/nationalities/data-access",
+      "sourceRoot": "libs/fcb/parameters/nationalities/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/nationalities/data-access"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/nationalities/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/nationalities/data-access/src/**/*.ts",
+              "libs/fcb/parameters/nationalities/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-nationalities-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/nationalities/ui",
+      "sourceRoot": "libs/fcb/parameters/nationalities/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/nationalities/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/nationalities/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/nationalities/ui/src/**/*.ts",
+              "libs/fcb/parameters/nationalities/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-occupation-classes-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/occupation-classes/data-access",
+      "sourceRoot": "libs/fcb/parameters/occupation-classes/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/fcb/parameters/occupation-classes/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/occupation-classes/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/occupation-classes/data-access/src/**/*.ts",
+              "libs/fcb/parameters/occupation-classes/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-occupation-classes-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/occupation-classes/ui",
+      "sourceRoot": "libs/fcb/parameters/occupation-classes/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/occupation-classes/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/occupation-classes/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/occupation-classes/ui/src/**/*.ts",
+              "libs/fcb/parameters/occupation-classes/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-property-densities-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/property-densities/data-access",
+      "sourceRoot": "libs/fcb/parameters/property-densities/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/fcb/parameters/property-densities/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/property-densities/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/property-densities/data-access/src/**/*.ts",
+              "libs/fcb/parameters/property-densities/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-property-densities-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/property-densities/ui",
+      "sourceRoot": "libs/fcb/parameters/property-densities/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/property-densities/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/property-densities/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/property-densities/ui/src/**/*.ts",
+              "libs/fcb/parameters/property-densities/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-property-ownerships-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/property-ownerships/data-access",
+      "sourceRoot": "libs/fcb/parameters/property-ownerships/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/fcb/parameters/property-ownerships/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/property-ownerships/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/property-ownerships/data-access/src/**/*.ts",
+              "libs/fcb/parameters/property-ownerships/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-property-ownerships-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/property-ownerships/ui",
+      "sourceRoot": "libs/fcb/parameters/property-ownerships/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/property-ownerships/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/property-ownerships/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/property-ownerships/ui/src/**/*.ts",
+              "libs/fcb/parameters/property-ownerships/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-salaries-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/salaries/data-access",
+      "sourceRoot": "libs/fcb/parameters/salaries/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/salaries/data-access"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/salaries/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/salaries/data-access/src/**/*.ts",
+              "libs/fcb/parameters/salaries/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-salaries-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/salaries/ui",
+      "sourceRoot": "libs/fcb/parameters/salaries/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/salaries/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/salaries/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/salaries/ui/src/**/*.ts",
+              "libs/fcb/parameters/salaries/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-search-purposes-data-access": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/search-purposes/data-access",
+      "sourceRoot": "libs/fcb/parameters/search-purposes/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/fcb/parameters/search-purposes/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/search-purposes/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/search-purposes/data-access/src/**/*.ts",
+              "libs/fcb/parameters/search-purposes/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "fcb-parameters-search-purposes-ui": {
+      "projectType": "library",
+      "root": "libs/fcb/parameters/search-purposes/ui",
+      "sourceRoot": "libs/fcb/parameters/search-purposes/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/fcb/parameters/search-purposes/ui"],
+          "options": {
+            "jestConfig": "libs/fcb/parameters/search-purposes/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/fcb/parameters/search-purposes/ui/src/**/*.ts",
+              "libs/fcb/parameters/search-purposes/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "kyc-portal": {
+      "projectType": "application",
+      "root": "apps/kyc-portal",
+      "sourceRoot": "apps/kyc-portal/src",
+      "prefix": "kyc",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "outputPath": "dist/apps/kyc-portal",
+            "index": "apps/kyc-portal/src/index.html",
+            "main": "apps/kyc-portal/src/main.ts",
+            "polyfills": "apps/kyc-portal/src/polyfills.ts",
+            "tsConfig": "apps/kyc-portal/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "apps/kyc-portal/src/favicon.ico",
+              "apps/kyc-portal/src/assets"
+            ],
+            "styles": [
+              "node_modules/@cds/city/css/bundles/default.min.css",
+              "node_modules/@cds/core/styles/module.shims.min.css",
+              "node_modules/@cds/core/global.min.css",
+              "node_modules/@clr/icons/clr-icons.min.css",
+              "node_modules/@clr/ui/clr-ui.min.css",
+              "apps/kyc-portal/src/styles.scss",
+              "node_modules/normalize.css/normalize.css",
+              "node_modules/izitoast/dist/css/iziToast.min.css"
+            ],
+            "scripts": [
+              "node_modules/@webcomponents/webcomponentsjs/custom-elements-es5-adapter.js",
+              "node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js",
+              "node_modules/@clr/icons/clr-icons.min.js",
+              "node_modules/izitoast/dist/js/iziToast.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "10mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "apps/kyc-portal/src/environments/environment.ts",
+                  "with": "apps/kyc-portal/src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "kyc-portal:build:production"
+            },
+            "development": {
+              "browserTarget": "kyc-portal:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "kyc-portal:build"
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "apps/kyc-portal/src/**/*.ts",
+              "apps/kyc-portal/src/**/*.html"
+            ]
+          }
+        },
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/apps/kyc-portal"],
+          "options": {
+            "jestConfig": "apps/kyc-portal/jest.config.js",
+            "passWithNoTests": true
+          }
+        }
+      },
+      "tags": []
+    },
+    "kyc-portal-e2e": {
+      "root": "apps/kyc-portal-e2e",
+      "sourceRoot": "apps/kyc-portal-e2e/src",
+      "projectType": "application",
+      "architect": {
+        "e2e": {
+          "builder": "@nrwl/cypress:cypress",
+          "options": {
+            "cypressConfig": "apps/kyc-portal-e2e/cypress.json",
+            "devServerTarget": "kyc-portal:serve:development"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "kyc-portal:serve:production"
+            }
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "outputs": ["{options.outputFile}"],
+          "options": {
+            "lintFilePatterns": ["apps/kyc-portal-e2e/**/*.{js,ts}"]
+          }
+        }
+      },
+      "tags": [],
+      "implicitDependencies": ["kyc-portal"]
+    },
+    "search-e-gov-data-access": {
+      "projectType": "library",
+      "root": "libs/search/e-gov/data-access",
+      "sourceRoot": "libs/search/e-gov/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/e-gov/data-access"],
+          "options": {
+            "jestConfig": "libs/search/e-gov/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/e-gov/data-access/src/**/*.ts",
+              "libs/search/e-gov/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-e-gov-ui": {
+      "projectType": "library",
+      "root": "libs/search/e-gov/ui",
+      "sourceRoot": "libs/search/e-gov/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/e-gov/ui"],
+          "options": {
+            "jestConfig": "libs/search/e-gov/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/e-gov/ui/src/**/*.ts",
+              "libs/search/e-gov/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-fcb-data-access": {
+      "projectType": "library",
+      "root": "libs/search/fcb/data-access",
+      "sourceRoot": "libs/search/fcb/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/fcb/data-access"],
+          "options": {
+            "jestConfig": "libs/search/fcb/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/fcb/data-access/src/**/*.ts",
+              "libs/search/fcb/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-fcb-ui": {
+      "projectType": "library",
+      "root": "libs/search/fcb/ui",
+      "sourceRoot": "libs/search/fcb/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/fcb/ui"],
+          "options": {
+            "jestConfig": "libs/search/fcb/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/fcb/ui/src/**/*.ts",
+              "libs/search/fcb/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-kyc-data-access": {
+      "projectType": "library",
+      "root": "libs/search/kyc/data-access",
+      "sourceRoot": "libs/search/kyc/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/kyc/data-access"],
+          "options": {
+            "jestConfig": "libs/search/kyc/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/kyc/data-access/src/**/*.ts",
+              "libs/search/kyc/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-kyc-ui": {
+      "projectType": "library",
+      "root": "libs/search/kyc/ui",
+      "sourceRoot": "libs/search/kyc/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/kyc/ui"],
+          "options": {
+            "jestConfig": "libs/search/kyc/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/kyc/ui/src/**/*.ts",
+              "libs/search/kyc/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-media-check-data-access": {
+      "projectType": "library",
+      "root": "libs/search/media-check/data-access",
+      "sourceRoot": "libs/search/media-check/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/media-check/data-access"],
+          "options": {
+            "jestConfig": "libs/search/media-check/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/media-check/data-access/src/**/*.ts",
+              "libs/search/media-check/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-media-check-ui": {
+      "projectType": "library",
+      "root": "libs/search/media-check/ui",
+      "sourceRoot": "libs/search/media-check/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/media-check/ui"],
+          "options": {
+            "jestConfig": "libs/search/media-check/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/media-check/ui/src/**/*.ts",
+              "libs/search/media-check/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-passport-check-data-access": {
+      "projectType": "library",
+      "root": "libs/search/passport-check/data-access",
+      "sourceRoot": "libs/search/passport-check/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/passport-check/data-access"],
+          "options": {
+            "jestConfig": "libs/search/passport-check/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/passport-check/data-access/src/**/*.ts",
+              "libs/search/passport-check/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-passport-check-ui": {
+      "projectType": "library",
+      "root": "libs/search/passport-check/ui",
+      "sourceRoot": "libs/search/passport-check/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/passport-check/ui"],
+          "options": {
+            "jestConfig": "libs/search/passport-check/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/passport-check/ui/src/**/*.ts",
+              "libs/search/passport-check/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-world-check-data-access": {
+      "projectType": "library",
+      "root": "libs/search/world-check/data-access",
+      "sourceRoot": "libs/search/world-check/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/world-check/data-access"],
+          "options": {
+            "jestConfig": "libs/search/world-check/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/world-check/data-access/src/**/*.ts",
+              "libs/search/world-check/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-world-check-relationships-data-access": {
+      "projectType": "library",
+      "root": "libs/search/world-check-relationships/data-access",
+      "sourceRoot": "libs/search/world-check-relationships/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/search/world-check-relationships/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/search/world-check-relationships/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/world-check-relationships/data-access/src/**/*.ts",
+              "libs/search/world-check-relationships/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-world-check-relationships-ui": {
+      "projectType": "library",
+      "root": "libs/search/world-check-relationships/ui",
+      "sourceRoot": "libs/search/world-check-relationships/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/world-check-relationships/ui"],
+          "options": {
+            "jestConfig": "libs/search/world-check-relationships/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/world-check-relationships/ui/src/**/*.ts",
+              "libs/search/world-check-relationships/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "search-world-check-ui": {
+      "projectType": "library",
+      "root": "libs/search/world-check/ui",
+      "sourceRoot": "libs/search/world-check/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/search/world-check/ui"],
+          "options": {
+            "jestConfig": "libs/search/world-check/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/search/world-check/ui/src/**/*.ts",
+              "libs/search/world-check/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "shared-data-access": {
+      "projectType": "library",
+      "root": "libs/shared/data-access",
+      "sourceRoot": "libs/shared/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/shared/data-access"],
+          "options": {
+            "jestConfig": "libs/shared/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/shared/data-access/src/**/*.ts",
+              "libs/shared/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "shared-ui": {
+      "projectType": "library",
+      "root": "libs/shared/ui",
+      "sourceRoot": "libs/shared/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/shared/ui"],
+          "options": {
+            "jestConfig": "libs/shared/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/shared/ui/src/**/*.ts",
+              "libs/shared/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "shared-utils": {
+      "projectType": "library",
+      "root": "libs/shared/utils",
+      "sourceRoot": "libs/shared/utils/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/shared/utils"],
+          "options": {
+            "jestConfig": "libs/shared/utils/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/shared/utils/src/**/*.ts",
+              "libs/shared/utils/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-group-permissions-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/group-permissions/data-access",
+      "sourceRoot": "libs/user-management/group-permissions/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/user-management/group-permissions/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/user-management/group-permissions/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/group-permissions/data-access/src/**/*.ts",
+              "libs/user-management/group-permissions/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-group-permissions-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/group-permissions/ui",
+      "sourceRoot": "libs/user-management/group-permissions/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/group-permissions/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/group-permissions/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/group-permissions/ui/src/**/*.ts",
+              "libs/user-management/group-permissions/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-groups-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/groups/data-access",
+      "sourceRoot": "libs/user-management/groups/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/groups/data-access"],
+          "options": {
+            "jestConfig": "libs/user-management/groups/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/groups/data-access/src/**/*.ts",
+              "libs/user-management/groups/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-groups-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/groups/ui",
+      "sourceRoot": "libs/user-management/groups/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/groups/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/groups/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/groups/ui/src/**/*.ts",
+              "libs/user-management/groups/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-password-policy-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/password-policy/data-access",
+      "sourceRoot": "libs/user-management/password-policy/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/user-management/password-policy/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/user-management/password-policy/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/password-policy/data-access/src/**/*.ts",
+              "libs/user-management/password-policy/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-password-policy-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/password-policy/ui",
+      "sourceRoot": "libs/user-management/password-policy/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/password-policy/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/password-policy/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/password-policy/ui/src/**/*.ts",
+              "libs/user-management/password-policy/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-permissions-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/permissions/data-access",
+      "sourceRoot": "libs/user-management/permissions/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/permissions/data-access"],
+          "options": {
+            "jestConfig": "libs/user-management/permissions/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/permissions/data-access/src/**/*.ts",
+              "libs/user-management/permissions/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-permissions-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/permissions/ui",
+      "sourceRoot": "libs/user-management/permissions/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/permissions/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/permissions/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/permissions/ui/src/**/*.ts",
+              "libs/user-management/permissions/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-tenants-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/tenants/data-access",
+      "sourceRoot": "libs/user-management/tenants/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/tenants/data-access"],
+          "options": {
+            "jestConfig": "libs/user-management/tenants/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/tenants/data-access/src/**/*.ts",
+              "libs/user-management/tenants/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-tenants-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/tenants/ui",
+      "sourceRoot": "libs/user-management/tenants/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/tenants/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/tenants/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/tenants/ui/src/**/*.ts",
+              "libs/user-management/tenants/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-user-permissions-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/user-permissions/data-access",
+      "sourceRoot": "libs/user-management/user-permissions/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": [
+            "coverage/libs/user-management/user-permissions/data-access"
+          ],
+          "options": {
+            "jestConfig": "libs/user-management/user-permissions/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/user-permissions/data-access/src/**/*.ts",
+              "libs/user-management/user-permissions/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-user-permissions-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/user-permissions/ui",
+      "sourceRoot": "libs/user-management/user-permissions/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/user-permissions/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/user-permissions/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/user-permissions/ui/src/**/*.ts",
+              "libs/user-management/user-permissions/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-users-data-access": {
+      "projectType": "library",
+      "root": "libs/user-management/users/data-access",
+      "sourceRoot": "libs/user-management/users/data-access/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/users/data-access"],
+          "options": {
+            "jestConfig": "libs/user-management/users/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/users/data-access/src/**/*.ts",
+              "libs/user-management/users/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "user-management-users-ui": {
+      "projectType": "library",
+      "root": "libs/user-management/users/ui",
+      "sourceRoot": "libs/user-management/users/ui/src",
+      "prefix": "kyc",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/user-management/users/ui"],
+          "options": {
+            "jestConfig": "libs/user-management/users/ui/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/user-management/users/ui/src/**/*.ts",
+              "libs/user-management/users/ui/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    }
+  }
+}

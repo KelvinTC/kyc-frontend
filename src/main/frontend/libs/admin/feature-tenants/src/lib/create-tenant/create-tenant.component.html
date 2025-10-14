@@ -1,0 +1,6 @@
+<kyc-tenant-form
+  [btnState$]="tenantsFacade.btnState$"
+  [title]="'Create New Cost Centre'"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-tenant-form>

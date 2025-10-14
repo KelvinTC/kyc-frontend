@@ -1,0 +1,10 @@
+<kyc-resolve-result-form
+  [btnState$]="worldCheckFacade.btnState$"
+  [title]="'Resolve Case Result'"
+  [caseResult]="caseResult"
+  [toolkit]="toolkit$ | async"
+  [worldCheck]="worldCheck"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-resolve-result-form>
+

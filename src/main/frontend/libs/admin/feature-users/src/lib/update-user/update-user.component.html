@@ -1,0 +1,19 @@
+<!-- <kyc-admin-create-user-from
+  [allGroups$]="groupsFacade.allGroups$"
+  [allCountries$]="[]"
+  [allGenders]="[]"
+  [btnState$]="usersFacade.btnState$"
+  [title]="'Update User'"
+  [user]="user"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-admin-create-user-from> -->
+<kyc-user-form
+  [allBranches$]="branchesFacade.allTenants$"
+  [user]="selectedUser"
+  [allRoles$]="allRoles$"
+  [btnState$]="usersFacade.btnState$"
+  [title]="'Update User'"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-user-form>

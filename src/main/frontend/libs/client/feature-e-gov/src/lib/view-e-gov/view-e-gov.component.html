@@ -1,0 +1,33 @@
+<div class="card">
+    <div class="card-block">
+        <h3>
+            <cds-icon shape="info-circle" size="28" style="margin-top: -4px;" ></cds-icon> E-Gov - Search Result
+        </h3>
+        <br />
+        <button class="btn btn-primary btn-sm" (click)="goBack()">
+            <cds-icon shape="arrow"  style="transform: rotate(270deg);"></cds-icon>
+            Go Back
+        </button>
+    </div>
+</div>
+
+
+
+<div class="card">
+    <div class="card-block">
+          <div class="limit-height">
+            <kyc-e-gov-details
+            [egovDetails]="egovFacade.selectedEGov$ | async"
+            ></kyc-e-gov-details>
+          </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+

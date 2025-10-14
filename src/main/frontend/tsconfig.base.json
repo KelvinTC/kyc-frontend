@@ -1,0 +1,231 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2017", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@kyc/admin/feature-audit-trail": [
+        "libs/admin/feature-audit-trail/src/index.ts"
+      ],
+      "@kyc/admin/feature-auth": ["libs/admin/feature-auth/src/index.ts"],
+      "@kyc/admin/feature-dashboard": [
+        "libs/admin/feature-dashboard/src/index.ts"
+      ],
+      "@kyc/admin/feature-employer-industries": [
+        "libs/admin/feature-employer-industries/src/index.ts"
+      ],
+      "@kyc/admin/feature-groups": ["libs/admin/feature-groups/src/index.ts"],
+      "@kyc/admin/feature-loan-purposes": [
+        "libs/admin/feature-loan-purposes/src/index.ts"
+      ],
+      "@kyc/admin/feature-marital-statuses": [
+        "libs/admin/feature-marital-statuses/src/index.ts"
+      ],
+      "@kyc/admin/feature-my-account": [
+        "libs/admin/feature-my-account/src/index.ts"
+      ],
+      "@kyc/admin/feature-nationalities": [
+        "libs/admin/feature-nationalities/src/index.ts"
+      ],
+      "@kyc/admin/feature-occuption-classes": [
+        "libs/admin/feature-occuption-classes/src/index.ts"
+      ],
+      "@kyc/admin/feature-password-policy": [
+        "libs/admin/feature-password-policy/src/index.ts"
+      ],
+      "@kyc/admin/feature-permissions": [
+        "libs/admin/feature-permissions/src/index.ts"
+      ],
+      "@kyc/admin/feature-property-densities": [
+        "libs/admin/feature-property-densities/src/index.ts"
+      ],
+      "@kyc/admin/feature-property-ownerships": [
+        "libs/admin/feature-property-ownerships/src/index.ts"
+      ],
+      "@kyc/admin/feature-salaries": [
+        "libs/admin/feature-salaries/src/index.ts"
+      ],
+      "@kyc/admin/feature-search-purposes": [
+        "libs/admin/feature-search-purposes/src/index.ts"
+      ],
+      "@kyc/admin/feature-shell": ["libs/admin/feature-shell/src/index.ts"],
+      "@kyc/admin/feature-tenants": ["libs/admin/feature-tenants/src/index.ts"],
+      "@kyc/admin/feature-user-settings": [
+        "libs/admin/feature-user-settings/src/index.ts"
+      ],
+      "@kyc/admin/feature-users": ["libs/admin/feature-users/src/index.ts"],
+      "@kyc/audit-trail/data-access": [
+        "libs/audit-trail/data-access/src/index.ts"
+      ],
+      "@kyc/audit-trail/ui": ["libs/audit-trail/ui/src/index.ts"],
+      "@kyc/auth/data-access": ["libs/auth/data-access/src/index.ts"],
+      "@kyc/auth/ui": ["libs/auth/ui/src/index.ts"],
+      "@kyc/client/feature-audit-trail": [
+        "libs/client/feature-audit-trail/src/index.ts"
+      ],
+      "@kyc/client/feature-auth": ["libs/client/feature-auth/src/index.ts"],
+      "@kyc/client/feature-dashboard": [
+        "libs/client/feature-dashboard/src/index.ts"
+      ],
+      "@kyc/client/feature-e-gov": ["libs/client/feature-e-gov/src/index.ts"],
+      "@kyc/client/feature-fbc": ["libs/client/feature-fbc/src/index.ts"],
+      "@kyc/client/feature-my-account": [
+        "libs/client/feature-my-account/src/index.ts"
+      ],
+      "@kyc/client/feature-passport-check": [
+        "libs/client/feature-passport-check/src/index.ts"
+      ],
+      "@kyc/client/feature-password-policy": [
+        "libs/client/feature-password-policy/src/index.ts"
+      ],
+      "@kyc/client/feature-shell": ["libs/client/feature-shell/src/index.ts"],
+      "@kyc/client/feature-world-check": [
+        "libs/client/feature-world-check/src/index.ts"
+      ],
+      "@kyc/core": ["libs/core/src/index.ts"],
+      "@kyc/fcb/parameters/employer-industries/data-access": [
+        "libs/fcb/parameters/employer-industries/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/employer-industries/ui": [
+        "libs/fcb/parameters/employer-industries/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/loan-purposes/data-access": [
+        "libs/fcb/parameters/loan-purposes/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/loan-purposes/ui": [
+        "libs/fcb/parameters/loan-purposes/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/marital-statuses/data-access": [
+        "libs/fcb/parameters/marital-statuses/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/marital-statuses/ui": [
+        "libs/fcb/parameters/marital-statuses/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/nationalities/data-access": [
+        "libs/fcb/parameters/nationalities/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/nationalities/ui": [
+        "libs/fcb/parameters/nationalities/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/occupation-classes/data-access": [
+        "libs/fcb/parameters/occupation-classes/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/occupation-classes/ui": [
+        "libs/fcb/parameters/occupation-classes/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/property-densities/data-access": [
+        "libs/fcb/parameters/property-densities/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/property-densities/ui": [
+        "libs/fcb/parameters/property-densities/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/property-ownerships/data-access": [
+        "libs/fcb/parameters/property-ownerships/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/property-ownerships/ui": [
+        "libs/fcb/parameters/property-ownerships/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/salaries/data-access": [
+        "libs/fcb/parameters/salaries/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/salaries/ui": [
+        "libs/fcb/parameters/salaries/ui/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/search-purposes/data-access": [
+        "libs/fcb/parameters/search-purposes/data-access/src/index.ts"
+      ],
+      "@kyc/fcb/parameters/search-purposes/ui": [
+        "libs/fcb/parameters/search-purposes/ui/src/index.ts"
+      ],
+      "@kyc/search/e-gov/data-access": [
+        "libs/search/e-gov/data-access/src/index.ts"
+      ],
+      "@kyc/search/e-gov/ui": ["libs/search/e-gov/ui/src/index.ts"],
+      "@kyc/search/fcb/data-access": [
+        "libs/search/fcb/data-access/src/index.ts"
+      ],
+      "@kyc/search/fcb/ui": ["libs/search/fcb/ui/src/index.ts"],
+      "@kyc/search/kyc/data-access": [
+        "libs/search/kyc/data-access/src/index.ts"
+      ],
+      "@kyc/search/kyc/ui": ["libs/search/kyc/ui/src/index.ts"],
+      "@kyc/search/media-check/data-access": [
+        "libs/search/media-check/data-access/src/index.ts"
+      ],
+      "@kyc/search/media-check/ui": ["libs/search/media-check/ui/src/index.ts"],
+      "@kyc/search/passport-check/data-access": [
+        "libs/search/passport-check/data-access/src/index.ts"
+      ],
+      "@kyc/search/passport-check/ui": [
+        "libs/search/passport-check/ui/src/index.ts"
+      ],
+      "@kyc/search/world-check-relationships/data-access": [
+        "libs/search/world-check-relationships/data-access/src/index.ts"
+      ],
+      "@kyc/search/world-check-relationships/ui": [
+        "libs/search/world-check-relationships/ui/src/index.ts"
+      ],
+      "@kyc/search/world-check/data-access": [
+        "libs/search/world-check/data-access/src/index.ts"
+      ],
+      "@kyc/search/world-check/ui": ["libs/search/world-check/ui/src/index.ts"],
+      "@kyc/shared/data-access": ["libs/shared/data-access/src/index.ts"],
+      "@kyc/shared/ui": ["libs/shared/ui/src/index.ts"],
+      "@kyc/shared/utils": ["libs/shared/utils/src/index.ts"],
+      "@kyc/user-management/group-permissions/data-access": [
+        "libs/user-management/group-permissions/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/group-permissions/ui": [
+        "libs/user-management/group-permissions/ui/src/index.ts"
+      ],
+      "@kyc/user-management/groups/data-access": [
+        "libs/user-management/groups/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/groups/ui": [
+        "libs/user-management/groups/ui/src/index.ts"
+      ],
+      "@kyc/user-management/password-policy/data-access": [
+        "libs/user-management/password-policy/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/password-policy/ui": [
+        "libs/user-management/password-policy/ui/src/index.ts"
+      ],
+      "@kyc/user-management/permissions/data-access": [
+        "libs/user-management/permissions/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/permissions/ui": [
+        "libs/user-management/permissions/ui/src/index.ts"
+      ],
+      "@kyc/user-management/tenants/data-access": [
+        "libs/user-management/tenants/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/tenants/ui": [
+        "libs/user-management/tenants/ui/src/index.ts"
+      ],
+      "@kyc/user-management/user-permissions/data-access": [
+        "libs/user-management/user-permissions/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/user-permissions/ui": [
+        "libs/user-management/user-permissions/ui/src/index.ts"
+      ],
+      "@kyc/user-management/users/data-access": [
+        "libs/user-management/users/data-access/src/index.ts"
+      ],
+      "@kyc/user-management/users/ui": [
+        "libs/user-management/users/ui/src/index.ts"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

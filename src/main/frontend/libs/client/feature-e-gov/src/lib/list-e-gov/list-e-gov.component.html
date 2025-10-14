@@ -1,0 +1,74 @@
+<div class="card">
+    <div class="card-block">
+      <h3><cds-icon shape="info-circle" size="28"></cds-icon> E-Gov </h3>
+      <br />
+      <span> Search Record </span>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-block">
+      <div class="limit-height">
+        <div>
+            <clr-button-group>
+                <clr-button class="btn btn-sm" (click)="isCreate = true"
+                  ><cds-icon shape="search"></cds-icon>&nbsp;New Search</clr-button
+                >
+              </clr-button-group>
+              <clr-button-group>
+                <clr-button class="btn btn-sm" (click)="isFileUpload = true"
+                  ><cds-icon shape="upload"></cds-icon>&nbsp;Batch Import</clr-button
+                >
+              </clr-button-group>
+         
+        </div>
+
+        <hr>
+
+        <clr-tabs>
+          <clr-tab>
+            <button clrTabLink>Individual</button>
+            <clr-tab-content *clrIfActive>
+              <br>
+              <clr-button-group>
+                <clr-button class="btn btn-sm" (click)="refresh(true)"
+                  ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+                >
+              </clr-button-group>
+              <div class="limit-height">
+                <kyc-e-gov-list-ui
+                [eGovList]="eGov$ | async"
+                [total]="total$ | async"
+                [loading]="loading$ | async"
+                (updatedState)="getEGovList($event)"
+                (updateSelected)="updateEGov($event)"
+            ></kyc-e-gov-list-ui>
+              </div>
+            </clr-tab-content>
+          </clr-tab>
+          <clr-tab>
+            <button clrTabLink>Batches</button>
+            <clr-tab-content *clrIfActive>
+              <br>
+              <kyc-list-e-gov-batches></kyc-list-e-gov-batches>
+            </clr-tab-content>
+          </clr-tab>
+        </clr-tabs>
+      
+      
+
+      </div>
+    </div>
+  </div>
+
+  <kyc-create-e-gov
+  *ngIf="isCreate"
+  (closeModal)="$event ? refresh($event) : (isCreate = false)"
+  ></kyc-create-e-gov>
+
+  <kyc-create-e-gov-by-file-upload
+  *ngIf="isFileUpload"
+  (closeModal)="$event ? refresh($event) : (isFileUpload = false)"
+  ></kyc-create-e-gov-by-file-upload>
+  
+  

@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-block">
+      <h3>
+        <cds-icon shape="cog" size="28"></cds-icon> Parameters
+    </h3>
+      <br />
+      <span> Salaries  </span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-block">
+      <clr-button-group>
+        <clr-button class="btn btn-sm" (click)="isCreate = true"
+          ><cds-icon shape="plus"></cds-icon>&nbsp;Create</clr-button
+        >
+        <clr-button class="btn btn-sm" (click)="refresh(true)"
+          ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+        >
+      </clr-button-group>
+      <br />
+      <div class="limit-height">
+        <kyc-salaries-list-ui
+          [entitiesList]="entityFacade.allSalaries$ | async"
+          [total]="entityFacade.totalEntities$ | async"
+          [loading]="entityFacade.loading$ | async"
+          [placeholderMessage]="placeholderMessage"
+          (updatedState)="getEntityList()"
+          (updateSelected)="updateEntity($event)"
+          (deleteSelected)="deleteEntity($event)"
+        ></kyc-salaries-list-ui>
+      </div>
+    </div>
+  </div>
+
+<kyc-create-salary
+  *ngIf="isCreate"
+  (closeModal)="refresh($event)"
+></kyc-create-salary>
+
+<kyc-update-salary
+  *ngIf="isUpdate"
+  [selectedEntity]="selectedEntity"
+  (closeModal)="refresh($event)"
+></kyc-update-salary>
+
+<kyc-delete-salary
+  *ngIf="isDelete"
+  [selectedEntity]="selectedEntity"
+  (closeModal)="refresh($event)"
+></kyc-delete-salary>
+

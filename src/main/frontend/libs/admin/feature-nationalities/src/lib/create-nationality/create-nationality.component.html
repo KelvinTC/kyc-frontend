@@ -1,0 +1,6 @@
+<kyc-nationality-form
+  [btnState$]="entityFacade.btnState$"
+  [title]="'Create New Nationality'"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-nationality-form>

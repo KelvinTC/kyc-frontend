@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="card-header">Case Details</div>
+  <!-- <h2>Case Details</h2> -->
+  <div class="card-block">
+    <div class="limit-height">
+      <ng-container *ngFor="let field of worldCheck | keyvalue">
+        <div class="clr-row" *ngIf="!isHide(field?.key)">
+          <div class="clr-col-4">
+            <span class="clr-control-label">{{
+              decamelize(field.key) | titlecase
+            }}</span>
+          </div>
+          <div class="clr-col">
+            {{ worldCheck[key] }}
+            <span>{{ field?.value }}</span>
+            <span *ngIf="field?.value === null || field?.value === undefined"
+              >--</span
+            >
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">Results</div>
+  <div class="card-block">
+    <div class="limit-height">
+      <clr-datagrid>
+        <clr-dg-column [clrDgField]="'matchedTerm'">Matched Term</clr-dg-column>
+        <clr-dg-column [clrDgField]="'matchScore'">Match Score</clr-dg-column>
+        <clr-dg-column [clrDgField]="'matchStrength'">Match Strength</clr-dg-column>
+        <clr-dg-column [clrDgField]="'category'">Category</clr-dg-column>
+
+        <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+
+        <clr-dg-row
+          *clrDgItems="let result of worldCheck['wcResult']"
+          [clrDgItem]="result"
+        >
+          <clr-dg-action-overflow
+            
+          >
+            <button class="action-item" *ngIf="result.resolution === 'UNRESOLVED'" (click)="resolveSelected.emit(result)">
+              <!-- <cds-icon shape="note"></cds-icon> -->
+              Resolve
+            </button>
+            <button class="action-item" (click)="viewSelected.emit(result)">
+              <!-- <cds-icon shape="note"></cds-icon> -->
+              View More
+            </button>
+          </clr-dg-action-overflow>
+
+          <clr-dg-cell>{{ result?.matchedTerm }}
+            <span *ngIf="!result?.matchedTerm">-</span>
+          </clr-dg-cell>
+          <clr-dg-cell>{{ result?.matchScore }}
+            <span *ngIf="!result?.matchScore">-</span>
+          </clr-dg-cell>
+          <clr-dg-cell>{{ result?.matchStrength }}
+            <span *ngIf="!result?.matchStrength">-</span>
+          </clr-dg-cell>
+          <clr-dg-cell>{{ result?.category }}
+            <span *ngIf="!result?.category">-</span>
+          </clr-dg-cell>
+        </clr-dg-row>
+        <clr-dg-footer *ngIf="worldCheck['wcResult'].length > 0">
+          {{ worldCheck['wcResult'].length }} Results
+        </clr-dg-footer>
+      </clr-datagrid>
+
+
+    </div>
+  </div>
+</div>

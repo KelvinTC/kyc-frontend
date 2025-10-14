@@ -1,0 +1,32 @@
+<div style="margin-top: 20px;">
+  <div>
+    <clr-button-group>
+      <clr-button class="btn btn-sm" (click)="isCreate = true">
+        <cds-icon shape="plus"></cds-icon>&nbsp;Create
+      </clr-button>
+      <clr-button class="btn btn-sm" (click)="refresh(true)">
+        <cds-icon shape="refresh"></cds-icon>&nbsp;Refresh
+      </clr-button>
+    </clr-button-group>
+  </div>
+  <br />
+  <div class="limit-height">
+    <kyc-list-tenants-ui 
+    [tenantList]="tenants$ | async" 
+    [total]="total$ | async" 
+    [loading]="loading$ | async"
+    [placeholderMessage]="placeholderMessage" 
+    (updatedState)="getTenantList($event)"
+    (deleteSelected)="deleteTenant($event)" 
+    ></kyc-list-tenants-ui>
+  </div>
+</div>
+
+<kyc-create-tenant *ngIf="isCreate" (closeModal)="$event ? refresh($event) : (isCreate = false)">
+</kyc-create-tenant>
+
+<kyc-deactivate-tenant
+*ngIf="isDelete"
+[tenant]="selectedTenant"
+(closeModal)="refresh($event)"
+></kyc-deactivate-tenant>

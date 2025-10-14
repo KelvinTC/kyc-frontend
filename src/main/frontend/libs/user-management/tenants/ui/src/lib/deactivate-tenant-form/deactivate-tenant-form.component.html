@@ -1,0 +1,33 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">Deactivate Tenant</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="deactivationForm" clrLayout="vertical">
+        <clr-textarea-container>
+            <label>Reason For Deactivation</label>
+            <textarea
+              clrTextarea
+              formControlName="reasonForDeactivation"
+              name="reasonForDeactivation"
+              rows="5"
+              cols="50"
+            ></textarea>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-textarea-container>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-danger" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        [disabled]="deactivationForm.invalid"
+        (click)="proceed.emit(deactivationForm.value)"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

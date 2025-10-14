@@ -1,0 +1,7 @@
+<kyc-permissions-from
+  [btnState$]="permissionsFacade.btnState$"
+  [title]="'Update Permission'"
+  [permission]="permission"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-permissions-from>

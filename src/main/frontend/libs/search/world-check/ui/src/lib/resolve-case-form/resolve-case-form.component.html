@@ -1,0 +1,89 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="requestForm" clrLayout="vertical">
+
+
+          <clr-select-container>
+            <label>Status</label>
+            <select
+              clrSelect
+              name="statusId"
+              formControlName="statusId"
+              required
+            >
+              <option value="" selected disabled>Select Status</option>
+              <option
+              *ngFor="let status of toolkit.statuses"
+              [value]="status.id"
+              >{{ formatText(status.label) | titlecase }}</option
+              >
+            </select>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-select-container>
+
+
+          <clr-select-container>
+            <label>Risk</label>
+            <select
+              clrSelect
+              name="riskId"
+              formControlName="riskId"
+              required
+            >
+              <option value="" selected disabled>Select Risk</option>
+              <option
+              *ngFor="let risk of toolkit.risks"
+              [value]="risk.id"
+              >{{ formatText(risk.label) | titlecase }}</option
+              >
+            </select>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-select-container>
+
+          <clr-select-container>
+            <label>Reason</label>
+            <select
+              clrSelect
+              name="reasonId"
+              formControlName="reasonId"
+              required
+            >
+              <option value="" selected disabled>Select Reason</option>
+              <option
+              *ngFor="let reason of toolkit.reasons"
+              [value]="reason.id"
+              >{{ formatText(reason.label) | titlecase }}</option
+              >
+            </select>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-select-container>
+
+          <clr-input-container>
+            <label>Resolution Remark</label>
+            <input clrInput type="text" formControlName="resolutionRemark" size="45" />
+            <clr-control-error>Field is required</clr-control-error>
+          </clr-input-container>
+
+
+  
+
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="submit()"
+        [disabled]="requestForm.invalid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

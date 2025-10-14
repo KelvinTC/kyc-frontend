@@ -1,0 +1,18 @@
+<ng-container *ngFor="let field of tenant | keyvalue">
+    <div class="clr-row" *ngIf="!isHide(field?.key)">
+        <div class="clr-col-4">
+            <span class="clr-control-label">{{
+                decamelize(field.key) | titlecase
+              }}</span>
+        </div>
+        <div class="clr-col">
+            {{ tenant[key] }}
+            <span>{{ field?.value }}</span>
+        <span *ngIf="field?.value === null || field?.value === undefined"
+          >--</span
+        >
+        </div>
+    </div>
+</ng-container>
+
+

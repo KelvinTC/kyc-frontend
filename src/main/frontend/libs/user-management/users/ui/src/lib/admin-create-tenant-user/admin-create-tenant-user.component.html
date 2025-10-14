@@ -1,0 +1,90 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="userForm" clrLayout="vertical">
+  
+        <clr-input-container>
+          <label>First Name</label>
+          <input clrInput type="text" formControlName="firstName" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+  
+        <clr-input-container>
+          <label>Last Name</label>
+          <input clrInput type="text" formControlName="lastName" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+  
+
+  
+        <clr-input-container>
+          <label>Email</label>
+          <input clrInput type="email" formControlName="email" size="45" />
+          <clr-control-error *ngIf="userForm.get('email').errors?.required"
+            >Field is required</clr-control-error
+          >
+          <clr-control-error *ngIf="userForm.get('email').errors?.pattern"
+            >Please enter a valid email</clr-control-error
+          >
+        </clr-input-container>
+  
+        <clr-select-container>
+          <label>Gender</label>
+          <select
+            clrSelect
+            name="options"
+            formControlName="gender"
+            required
+          >
+            <option value="" selected disabled>Select Gender</option>
+            <option
+            *ngFor="let gender of allGenders"
+            [value]="gender"
+            >{{ formatText(gender) | titlecase }}</option
+            >
+          </select>
+          <clr-control-error>This field is required!</clr-control-error>
+        </clr-select-container>
+
+        <clr-select-container>
+          <label>Nationality</label>
+          <select
+            clrSelect
+            name="options"
+            formControlName="nationalityCode"
+            required
+          >
+            <option value="" selected disabled>Select Country</option>
+            <option
+            [value]="'ZW'"
+            >Zimbabwe</option
+            >
+            <!-- <option
+              *ngFor="let country of allCountries$"
+              [value]="country.code"
+              >{{ formatText(country.name) | titlecase }}</option
+              > -->
+          </select>
+          <clr-control-error>This field is required!</clr-control-error>
+        </clr-select-container>
+        
+
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(userForm.value)"
+        [disabled]="!userForm.valid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

@@ -1,0 +1,65 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="permissionForm" clrLayout="vertical">
+        <clr-input-container>
+          <label>Name</label>
+          <input type="text" clrInput formControlName="name" size="40" />
+          <clr-control-error>This field is required</clr-control-error>
+        </clr-input-container>
+  
+        <clr-radio-container clrInline>
+          <label>Is Permission Client Accessible?</label>
+          <clr-radio-wrapper>
+            <input
+              type="radio"
+              clrRadio
+              required
+              [value]="true"
+              formControlName="clientAccessible"
+            />
+            <label>Yes</label>
+          </clr-radio-wrapper>
+          <clr-radio-wrapper>
+            <input
+              type="radio"
+              clrRadio
+              required
+              [value]="false"
+              formControlName="clientAccessible"
+            />
+            <label>No</label>
+          </clr-radio-wrapper>
+          <clr-control-error>This field is required!</clr-control-error>
+        </clr-radio-container>
+  
+  
+        <clr-textarea-container>
+          <label>Description</label>
+          <textarea
+            clrTextarea
+            formControlName="description"
+            name="description"
+            rows="5"
+            cols="50"
+          ></textarea>
+          <clr-control-error>This field is required!</clr-control-error>
+        </clr-textarea-container>
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(permissionForm.value)"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

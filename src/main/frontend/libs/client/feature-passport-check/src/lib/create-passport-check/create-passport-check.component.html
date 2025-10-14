@@ -1,0 +1,8 @@
+<kyc-passport-check-form
+  [btnState$]="passportCheckFacade.btnState$"
+  [title]="'Passport Check'"
+  [countriesList]="countries$ | async"
+  [gendersList]="genders$ | async"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-passport-check-form>

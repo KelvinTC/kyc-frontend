@@ -1,0 +1,30 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="eGovForm" clrLayout="vertical">
+        <clr-input-container>
+          <label>ID Number</label>
+          <input gov="text" clrInput formControlName="personNo" size="40" />
+          <clr-control-error>This field is required</clr-control-error>
+        </clr-input-container>
+
+  
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button gov="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        gov="submit"
+        class="btn btn-primary"
+        [disabled]="eGovForm.invalid"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(eGovForm.get('personNo').value)"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

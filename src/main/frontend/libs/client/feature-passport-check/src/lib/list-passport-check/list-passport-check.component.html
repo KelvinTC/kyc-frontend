@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-block">
+      <h3><cds-icon shape="details" size="28"></cds-icon> Passport Check</h3>
+      <br />
+      <span> Search Record </span>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-block">
+      <div class="limit-height">
+        <div>
+          <clr-button-group>
+            <clr-button class="btn btn-sm" (click)="refresh(true)"
+            ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+          >
+              <clr-button class="btn btn-sm" (click)="isCreate = true"
+                ><cds-icon shape="search"></cds-icon>&nbsp;Search</clr-button
+              >
+            </clr-button-group>
+      </div>
+      <br>
+          
+          
+      <div class="limit-height">
+        <kyc-passport-check-list-ui
+        [passportCheckList]="passportCheck$ | async"
+        [total]="total$ | async"
+        [loading]="loading$ | async"
+        (updatedState)="getPassportCheckList($event)"
+        (viewSelected)="viewSelected($event)"
+        (printSelected)="generatePDF($event,'print')"
+        (downloadSelected)="generatePDF($event,'download')"
+    ></kyc-passport-check-list-ui>
+      
+      </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <kyc-create-passport-check
+  *ngIf="isCreate"
+  (closeModal)="$event ? refresh($event) : (isCreate = false)"
+  ></kyc-create-passport-check>
+
+  <kyc-passport-check-details
+  *ngIf="isView"
+  [passportCheck]="selectedPassportCheck"
+  [title]="'Passport Check Result'"
+  (closeModal)="$event ? refresh($event) : (isView = false)"
+></kyc-passport-check-details>

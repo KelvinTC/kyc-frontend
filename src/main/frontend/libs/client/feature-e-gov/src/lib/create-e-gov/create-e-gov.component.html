@@ -1,0 +1,6 @@
+<kyc-e-gov-form
+  [btnState$]="eGovFacade.btnState$"
+  [title]="'New E-Gov Search'"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-e-gov-form>

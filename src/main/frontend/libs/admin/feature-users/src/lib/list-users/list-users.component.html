@@ -1,0 +1,42 @@
+<div style="margin-top: 20px;">
+  <div>
+    <clr-button-group>
+      <clr-button class="btn btn-sm" (click)="isCreate = true"
+        ><cds-icon shape="plus"></cds-icon>&nbsp;Create</clr-button
+      >
+      <clr-button class="btn btn-sm" (click)="refresh(true)"
+        ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+      >
+    </clr-button-group>
+  </div>
+  <br />
+  <div class="limit-height">
+    <kyc-list-users-ui
+      [userList]="users$ | async"
+      [total]="total$ | async"
+      [loading]="loading$ | async"
+      [placeholderMessage]="placeholderMessage"
+      (updatedState)="getUserList($event)"
+      (updateSelected)="updateUser($event)"
+      (deregisterSelected)="deregisterSelected($event)"
+    ></kyc-list-users-ui>
+  </div>
+</div>
+
+<kyc-create-user
+*ngIf="isCreate"
+(closeModal)="$event ? refresh($event) : (isCreate = false)"
+></kyc-create-user>
+
+<kyc-update-user
+*ngIf="isUpdate"
+[selectedUser]="selectedUser"
+(closeModal)="$event ? refresh($event) : (isUpdate = false)"
+></kyc-update-user>
+
+<kyc-de-register-user
+  *ngIf="isDeregister"
+  [user]="selectedUser"
+  (closeModal)="$event ? refresh($event) : (isDeregister = false)"
+></kyc-de-register-user>
+

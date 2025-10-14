@@ -1,0 +1,31 @@
+<clr-button-group>
+  <clr-button class="btn btn-sm" (click)="refresh(true)"
+    ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+  >
+</clr-button-group>
+<br>
+<div class="limit-height">
+    <kyc-world-check-list-ui
+    [worldCheckList]="worldCheck$ | async"
+    [total]="total$ | async"
+    [loading]="loading$ | async"
+    (updatedState)="getWorldCheckList($event)"
+    (updateSelected)="updateWorldCheck($event)"
+    (activateOngoingScreening)="activateOngoingScreening($event)"
+    (disableOngoingScreening)="disableOngoingScreening($event)"
+    (viewSelected)="viewSelected($event)"
+  ></kyc-world-check-list-ui>
+  
+  </div>
+  
+  <kyc-activate-ongoing-screening
+  *ngIf="isActivateOngoingScreeening"
+  [worldCheck]="selectedWorldCheck"
+  (closeModal)="$event ? refresh($event) : (isActivateOngoingScreeening = false)"
+  ></kyc-activate-ongoing-screening>
+
+  <kyc-disable-ongoing-screening
+  *ngIf="isDisableOngoingScreeening"
+  [worldCheck]="selectedWorldCheck"
+  (closeModal)="$event ? refresh($event) : (isDisableOngoingScreeening = false)"
+  ></kyc-disable-ongoing-screening>

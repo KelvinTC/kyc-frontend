@@ -1,0 +1,44 @@
+<div class="card">
+    <div class="card-block">
+      <h3><cds-icon shape="bank" size="28"></cds-icon> FCB</h3>
+      <br />
+      <span> Search Record </span>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-block">
+      <div class="limit-height">
+        <div>
+            <clr-button-group>
+                <clr-button class="btn btn-sm" (click)="isCreate = true"
+                  ><cds-icon shape="search"></cds-icon>&nbsp;New Search</clr-button
+                >
+              </clr-button-group>
+          <clr-button-group>
+            <clr-button class="btn btn-sm" (click)="refresh(true)"
+              ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+            >
+          </clr-button-group>
+        </div>
+      
+      
+        <div class="limit-height">
+          <kyc-fcb-list-ui
+          [fcbList]="fcb$ | async"
+          [total]="total$ | async"
+          [loading]="loading$ | async"
+          (updatedState)="getFcbList($event)"
+          (updateSelected)="updateFcb($event)"
+          (viewSelected)="viewSelected($event)"
+          ></kyc-fcb-list-ui>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <kyc-create-fcb
+  *ngIf="isCreate"
+  (closeModal)="$event ? refresh($event) : (isCreate = false)"
+  ></kyc-create-fcb>

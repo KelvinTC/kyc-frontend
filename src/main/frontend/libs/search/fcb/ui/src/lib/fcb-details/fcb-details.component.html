@@ -1,0 +1,195 @@
+<clr-tabs>
+  <clr-tab>
+    <button clrTabLink>Individual</button>
+    <clr-tab-content *clrIfActive>
+      <br />
+      <ng-container *ngIf="fcb?.fcbResponse; else noDetails">
+        <ng-container *ngFor="let field of fcb?.fcbResponse | keyvalue">
+          <div class="clr-row" *ngIf="!isHide(field?.key)">
+            <div class="clr-col-4">
+              <span class="clr-control-label">{{
+                decamelize(field.key) | titlecase
+              }}</span>
+            </div>
+            <div class="clr-col">
+              {{ fcb[key] }}
+              <span>{{ field?.value }}</span>
+              <span *ngIf="field?.value === null || field?.value === undefined"
+                >--</span
+              >
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-template #noDetails>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Details Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+
+  <clr-tab>
+    <button clrTabLink>Addresses</button>
+    <clr-tab-content *clrIfActive>
+      <ng-container *ngIf="fcb?.response?.addresses[0]; else noAddresses">
+        <ng-container *ngFor="let address of fcb?.response?.addresses">
+          <table class="table table-vertical">
+            <tbody>
+              <tr *ngFor="let field of address | keyvalue">
+                <th style="width: 40%">
+                  {{ decamelize(field.key) | titlecase }}
+                </th>
+                <td style="width: 60%">{{ field?.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <ng-template #noAddresses>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Addresses Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+
+  <clr-tab>
+    <button clrTabLink>Searches</button>
+    <clr-tab-content *clrIfActive>
+      <ng-container *ngIf="fcb?.response?.searches[0]; else noSearches">
+        <ng-container *ngFor="let search of fcb?.response?.searches">
+          <table class="table table-vertical">
+            <tbody>
+              <tr *ngFor="let field of search | keyvalue">
+                <th style="width: 40%">
+                  {{ decamelize(field.key) | titlecase }}
+                </th>
+                <td style="width: 60%">{{ field?.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <ng-template #noSearches>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Searches Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+
+  <clr-tab>
+    <button clrTabLink>Directorships</button>
+    <clr-tab-content *clrIfActive>
+      <ng-container *ngIf="fcb?.response?.directorships[0]; else noDirectorships">
+        <ng-container *ngFor="let directorship of fcb?.response?.directorships">
+          <table class="table table-vertical">
+            <tbody>
+              <tr *ngFor="let field of directorship | keyvalue">
+                <th style="width: 40%">
+                  {{ decamelize(field.key) | titlecase }}
+                </th>
+                <td style="width: 60%">{{ field?.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <ng-template #noDirectorships>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Directorships Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+
+  <clr-tab >
+    <button clrTabLink>Exposures</button>
+    <clr-tab-content *clrIfActive>
+      <ng-container *ngIf="fcb?.response?.exposures[0]; else noExposures">
+        <ng-container *ngFor="let exposure of fcb?.response?.exposures">
+          <table class="table table-vertical">
+            <tbody>
+              <tr *ngFor="let field of exposure | keyvalue">
+                <th style="width: 40%">
+                  {{ decamelize(field.key) | titlecase }}
+                </th>
+                <td style="width: 60%">{{ field?.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <ng-template #noExposures>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Exposures Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+
+  <clr-tab >
+    <button clrTabLink>Settled/Paid Up Events</button>
+    <clr-tab-content *clrIfActive>
+      <ng-container *ngIf="fcb?.response?.inactive[0]; else noInActive">
+        <ng-container *ngFor="let inactive of fcb?.response?.inactive">
+          <table class="table table-vertical">
+            <tbody>
+              <tr *ngFor="let field of inactive | keyvalue">
+                <th style="width: 40%">
+                  {{ decamelize(field.key) | titlecase }}
+                </th>
+                <td style="width: 60%">{{ field?.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <ng-template #noInActive>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Settled/Paid Up Events Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+
+  <clr-tab >
+    <button clrTabLink>Active Credit Events</button>
+    <clr-tab-content *clrIfActive>
+      <ng-container *ngIf="fcb?.response?.active[0]; else noActive">
+        <ng-container *ngFor="let active of fcb?.response?.active">
+          <table class="table table-vertical">
+            <tbody>
+              <tr *ngFor="let field of exposure | keyvalue">
+                <th style="width: 40%">
+                  {{ decamelize(field.key) | titlecase }}
+                </th>
+                <td style="width: 60%">{{ field?.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+      </ng-container>
+      <ng-template #noActive>
+        <div class="clr-row" style="text-align: center;justify-content: center;">
+          <h1 style="color: gray;">
+            <cds-icon shape="search" size="48"></cds-icon>No Active Credit Events Found!
+          </h1>
+        </div>
+      </ng-template>
+    </clr-tab-content>
+  </clr-tab>
+</clr-tabs>

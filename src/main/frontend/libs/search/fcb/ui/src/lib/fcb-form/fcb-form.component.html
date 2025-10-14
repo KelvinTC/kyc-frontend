@@ -1,0 +1,242 @@
+<clr-wizard  #wizard [clrWizardOpen]="opened" [clrWizardClosable]="false" >
+    <clr-wizard-title>New FCB Search</clr-wizard-title>
+  
+    <clr-wizard-button [type]="'cancel'" (click)="closeModal.emit(true)">Cancel</clr-wizard-button>
+    <clr-wizard-button [type]="'previous'">Back</clr-wizard-button>
+    <clr-wizard-button [type]="'next'">Next</clr-wizard-button>
+    <clr-wizard-button [type]="'finish'" [clrLoading]="btnState$ | async" [clrWizardButtonDisabled]="pageThreeForm.invalid"   (click)="submit()">Submit</clr-wizard-button>
+  
+    <clr-wizard-page #pageOne [clrWizardPageNextDisabled]="pageOneForm.invalid">
+      <ng-template clrPageTitle>Basic Information</ng-template>
+      <ng-template clrPageNavTitle>Basic Information</ng-template>
+  
+      <form [formGroup]="pageOneForm" clrForm clr-form-compact  clrLayout="horizontal" #formPageOne="ngForm">
+        <clr-select-container>
+            <label>Search Purpose</label>
+            <select clrSelect name="search_purpose" formControlName="search_purpose" >
+              <option disbaled value="">
+                Select
+              </option>
+              <option *ngFor="let measure of searchPurposesList" [value]="measure.code">
+                {{measure.description}}
+              </option>
+            </select>
+          </clr-select-container>
+
+        <clr-input-container>
+          <label>Name</label>
+          <input clrInput name="names" formControlName="names"  size="45" />
+          <clr-control-error>This field cannot be empty!</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+            <label>Surname</label>
+            <input clrInput name="surname" formControlName="surname" size="45"   />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+          <clr-date-container>
+            <label>D.O.B</label>
+            <input type="date" clrDate name="dob" formControlName="dob" />
+          </clr-date-container>
+  
+        <clr-select-container>
+          <label>Nationality</label>
+          <select clrSelect name="nationality" formControlName="nationality" >
+            <option disbaled value="">
+                Select Nationality
+              </option>
+            <option *ngFor="let measure of nationalitiesList" [value]="measure.code">
+              {{measure.value}}
+            </option>
+          </select>
+        </clr-select-container>
+
+        <clr-input-container>
+            <label>National ID</label>
+            <input clrInput name="name" formControlName="national_id"  size="45"  />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+        <clr-input-container>
+            <label>Passport No</label>
+            <input clrInput name="name" formControlName="passport" size="45"  />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+  
+          <clr-input-container>
+            <label>Drivers License</label>
+            <input clrInput name="name" formControlName="drivers_licence" size="45" />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+  
+        <clr-select-container>
+          <label>Gender</label>
+          <select clrSelect name="gender" formControlName="gender" >
+            <option *ngFor="let g of genders" [value]="g.code">
+              {{g.value}}
+            </option>
+          </select>
+        </clr-select-container>
+
+        <clr-select-container>
+            <label>Marital Status</label>
+            <select clrSelect name="married" formControlName="married" >
+              <option *ngFor="let g of maritalStatuses" [value]="g.code">
+                {{g.value}}
+              </option>
+            </select>
+          </clr-select-container>
+      </form>
+    </clr-wizard-page>
+  
+    <clr-wizard-page #pageTwo [clrWizardPageNextDisabled]="pageTwoForm.invalid">
+      <ng-template clrPageTitle>Contact Information</ng-template>
+      <ng-template clrPageNavTitle>Contact Information</ng-template>
+      <form [formGroup]="pageTwoForm" clrForm clr-form-compact  clrLayout="horizontal" #formPageTwo="ngForm">
+
+        <clr-input-container>
+          <label>Street No</label>
+          <input clrInput name="streetno" formControlName="streetno"  size="45" />
+          <clr-control-error>This field cannot be empty!</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+            <label>Street Name</label>
+            <input clrInput name="streetname" formControlName="streetname" size="45"   />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+          <clr-input-container>
+            <label>Suburb</label>
+            <input clrInput name="suburb" formControlName="suburb" size="45"   />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+          <clr-input-container>
+            <label>Building</label>
+            <input clrInput name="building" formControlName="building" size="45"   />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+          <clr-input-container>
+            <label>City</label>
+            <input clrInput name="city" formControlName="city" size="45"   />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+  
+        <clr-select-container>
+          <label>Property Density</label>
+          <select clrSelect name="property_density" formControlName="property_density" >
+            <option disbaled value="">
+                Select Property Density
+              </option>
+            <option *ngFor="let measure of propertyDensitiesList" [value]="measure.code">
+              {{measure.value}}
+            </option>
+          </select>
+        </clr-select-container>
+
+        <clr-select-container>
+            <label>Property Ownership</label>
+            <select clrSelect name="property_status" formControlName="property_status" >
+              <option disbaled value="">
+                  Select Property Ownership
+                </option>
+              <option *ngFor="let measure of propertyOwnershipsList" [value]="measure.code">
+                {{measure.value}}
+              </option>
+            </select>
+          </clr-select-container>
+
+        <clr-input-container>
+            <label>Telephone</label>
+            <input clrInput name="telephone" formControlName="telephone"  size="45"  />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+        <clr-input-container>
+            <label>Mobile</label>
+            <input clrInput name="mobile" formControlName="mobile" size="45"  />
+            <clr-control-helper>e.g 0777123123</clr-control-helper>
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+  
+          <clr-input-container>
+            <label>Email</label>
+            <input clrInput type="email" name="ind_email" formControlName="ind_email"  size="45" />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+  
+
+      </form>
+    </clr-wizard-page>
+  
+    <clr-wizard-page #pageThree [clrWizardPageNextDisabled]="pageThreeForm.invalid">
+      <ng-template clrPageTitle>Occupation</ng-template>
+      <ng-template clrPageNavTitle>Occupation</ng-template>
+      <form [formGroup]="pageThreeForm" clrForm clr-form-compact  clrLayout="horizontal" #formPageThree="ngForm">
+        <clr-select-container>
+          <label>Occupation Class</label>
+          <select clrSelect name="occupation_class" formControlName="occupation_class" >
+            <option disbaled value="">
+                Select Occupation Class
+              </option>
+            <option *ngFor="let measure of occupationClassesList" [value]="measure.code">
+              {{measure.value}}
+            </option>
+          </select>
+        </clr-select-container>
+
+        <clr-input-container>
+          <label>Employer</label>
+          <input clrInput name="employer" formControlName="employer"  size="45" />
+          <clr-control-error>This field cannot be empty!</clr-control-error>
+        </clr-input-container>
+
+        <clr-select-container>
+            <label>Employer Industry</label>
+            <select clrSelect name="employer_industry" formControlName="employer_industry" >
+              <option disbaled value="">
+                  Select Employer Industry
+                </option>
+              <option *ngFor="let measure of employerIndustriesList" [value]="measure.employerCode">
+                {{measure.value}}
+              </option>
+            </select>
+          </clr-select-container>
+
+          <clr-select-container>
+            <label>Loan Purpose</label>
+            <select clrSelect name="loan_purpose" formControlName="loan_purpose" >
+              <option disbaled value="">
+                  Select Loan Purpose
+                </option>
+              <option *ngFor="let measure of loanPurposesList" [value]="measure.code">
+                {{measure.value}}
+              </option>
+            </select>
+          </clr-select-container>
+
+        <clr-input-container>
+            <label>Loan Amount</label>
+            <input clrInput type="number" name="loan_amount" formControlName="loan_amount"    />
+            <clr-control-error>This field cannot be empty!</clr-control-error>
+          </clr-input-container>
+
+          <clr-select-container>
+            <label>Salary Band</label>
+            <select clrSelect name="salary_band" formControlName="salary_band" >
+              <option disbaled value="">
+                  Select Salary Band
+                </option>
+              <option *ngFor="let measure of salariesList" [value]="measure.code">
+                {{measure.value}}
+              </option>
+            </select>
+          </clr-select-container>
+
+      </form>
+      
+    </clr-wizard-page>
+  </clr-wizard>

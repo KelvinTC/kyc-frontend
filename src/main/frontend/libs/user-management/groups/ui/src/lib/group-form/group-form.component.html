@@ -1,0 +1,28 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="groupForm" clrLayout="vertical">
+        <clr-input-container>
+          <label>Name</label>
+          <input type="text" clrInput formControlName="name" size="40" />
+          <clr-control-error>This field is required</clr-control-error>
+        </clr-input-container>
+  
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(groupForm.value)"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

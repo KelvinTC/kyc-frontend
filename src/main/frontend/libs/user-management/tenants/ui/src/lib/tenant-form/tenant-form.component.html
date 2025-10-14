@@ -1,0 +1,36 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="tenantForm" clrLayout="vertical">
+  
+        <clr-input-container>
+          <label>Branch Name</label>
+          <input clrInput type="text" formControlName="branchName" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+          <label>Branch Code<Code></Code></label>
+          <input clrInput type="text" formControlName="branchCode" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+  
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(tenantForm.value)"
+        [disabled]="!tenantForm.valid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

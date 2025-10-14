@@ -1,0 +1,64 @@
+<div class="limit-height">
+  <clr-datagrid
+    [clrDgLoading]="loading"
+    (clrDgRefresh)="updatedState.emit($event)"
+  >
+    <clr-dg-column [clrDgField]="'createdDate'">Date</clr-dg-column>
+    <clr-dg-column [clrDgField]="'personNo'">ID</clr-dg-column>
+    <clr-dg-column [clrDgField]="'status'">Status</clr-dg-column>
+    <clr-dg-column [clrDgField]="'surname'">Surname</clr-dg-column>
+    <clr-dg-column [clrDgField]="'firstName'">First Name</clr-dg-column>
+    <clr-dg-column [clrDgField]="'sex'">Sex</clr-dg-column>
+    <clr-dg-column [clrDgField]="'dateOfBirth'">D.O.B</clr-dg-column>
+    <clr-dg-column [clrDgField]="'dateOfDeath'">D.O.D</clr-dg-column>
+    <clr-dg-column [clrDgField]="'birthPlace'">Place Of Birth</clr-dg-column>
+
+    <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+
+    <clr-dg-row *ngFor="let eGov of eGovList" >
+      <clr-dg-cell
+        >{{ eGov?.createdDate  }} <span *ngIf="!eGov?.createdDate">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.personNo }}
+        <span *ngIf="!eGov?.personNo">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.status }} <span *ngIf="!eGov?.status">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.surname }} <span *ngIf="!eGov?.surname">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.firstName }}
+        <span *ngIf="!eGov?.firstName">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.sex }} <span *ngIf="!eGov?.sex">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.dateOfBirth }}
+        <span *ngIf="!eGov?.dateOfBirth">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.dateOfDeath }}
+        <span *ngIf="!eGov?.dateOfDeath">-</span></clr-dg-cell
+      >
+      <clr-dg-cell
+        >{{ eGov?.birthPlace }}
+        <span *ngIf="!eGov?.birthPlace">-</span></clr-dg-cell
+      >
+    </clr-dg-row>
+
+
+    <clr-dg-footer *ngIf="total > 0">
+      {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+      {{ total }} Results
+      <clr-dg-pagination
+        #pagination
+        [clrDgTotalItems]="total"
+        [clrDgPageSize]="10"
+      ></clr-dg-pagination>
+    </clr-dg-footer>
+  </clr-datagrid>
+</div>

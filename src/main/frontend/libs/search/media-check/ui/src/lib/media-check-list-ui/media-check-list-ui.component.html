@@ -1,0 +1,53 @@
+
+<clr-datagrid 
+[clrDgLoading]="loading"
+(clrDgRefresh)="updatedState.emit($event)">
+    <!-- <clr-datagrid (clrDgRefresh)="getLaunches($event)" [(clrDgSelected)]="selected" [clrDgLoading]="loading"> -->
+      <!-- <clr-dg-action-bar *ngIf="selected.length">
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm btn-warning-outline" (click)="onEdit()"><clr-icon shape="clock"></clr-icon> Delay</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="onAbort()" ><clr-icon shape="ban"></clr-icon> Abort</button>
+        </div>
+      </clr-dg-action-bar> -->
+    
+      <clr-dg-column [style.width.px]="20"></clr-dg-column>
+      
+      
+      <clr-dg-row *ngFor="let launch of mediaCheckList?.[0]?.results" [clrDgItem]="launch">
+      <!-- <clr-dg-row *ngFor="let launch of response?.launches" [clrDgItem]="launch"> -->
+        <clr-dg-cell><div class="clr-row">
+        <div class="clr-col-12">
+          <div class="card">
+            <div class="card-header">
+              {{launch.articleSummary.title}}
+            </div>
+            <div class="card-block">
+              <div class="card-title">
+                {{launch.articleSummary.snippet}}
+              </div>
+              <div class="card-text">
+                Article Topics: 
+                <span *ngFor="let item of launch.articleSummary.topics">{{item +','}} </span>
+
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-link" (click)="viewSelected.emit(launch.articleSummary)">View Article</button>
+              <!-- <button class="btn btn-sm btn-link">Footer Action 2View </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+      </clr-dg-cell>
+        
+      </clr-dg-row>
+    
+      <clr-dg-placeholder>No Articles Found</clr-dg-placeholder>
+    
+      <clr-dg-footer *ngIf="mediaCheckList?.[0]?.results.length > 10">
+        {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+        of {{total}} Articles
+        <clr-dg-pagination #pagination [clrDgPageSize]="10" [clrDgTotalItems]="mediaCheckList?.[0]?.results.length"></clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+    

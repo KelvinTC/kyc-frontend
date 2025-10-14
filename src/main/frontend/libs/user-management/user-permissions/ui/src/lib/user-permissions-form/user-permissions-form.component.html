@@ -1,0 +1,155 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalSize]="'lg'" [clrModalClosable]="false">
+    <h3 class="modal-title">{{title}} - Assign Permissions</h3>
+    <div class="modal-body">
+        <div class="card">
+            <div class="card-block">
+              <div class="clr-row">
+                <div class="clr-col-5">
+                  <div class="card-title text-center">Unassigned Permissions</div>
+                  <clr-datagrid
+                    [(clrDgSelected)]="selectedPermissionsToAssign"
+                    *ngIf="unassignedPermissions?.length > 0"
+                  >
+                    <clr-dg-action-bar>
+                      <div class="btn-group">
+                        <clr-dropdown>
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-secondary"
+                            clrDropdownTrigger
+                          >
+                            Assign
+                            <cds-icon shape="caret down"></cds-icon>
+                          </button>
+                          <clr-dropdown-menu clrPosition="bottom-left" *clrIfOpen>
+                            <button type="button" clrDropdownItem (click)="assignAll()">
+                              Assign All
+                            </button>
+                            <button
+                              type="button"
+                              clrDropdownItem
+                              (click)="assignSelected()"
+                              [disabled]="selectedPermissionsToAssign?.length < 1"
+                            >
+                              Assign Selected
+                            </button>
+                          </clr-dropdown-menu>
+                        </clr-dropdown>
+                      </div>
+                    </clr-dg-action-bar>
+          
+                    <clr-dg-column [clrDgField]="'name'">Name</clr-dg-column>
+          
+                    <clr-dg-placeholder
+                      >No more permissions to assign!</clr-dg-placeholder
+                    >
+          
+                    <clr-dg-row
+                      *clrDgItems="let permission of unassignedPermissions"
+                      [clrDgItem]="permission"
+                    >
+                      <clr-dg-cell>{{ permission.name }}</clr-dg-cell>
+                    </clr-dg-row>
+          
+                    <clr-dg-footer *ngIf="unassignedPermissions?.length > 0">
+                      {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+                      {{ pagination.totalItems }} Permissions
+                      <clr-dg-pagination
+                        #pagination
+                        [clrDgTotalItems]="unassignedPermissions?.length"
+                      ></clr-dg-pagination>
+                    </clr-dg-footer>
+                  </clr-datagrid>
+                </div>
+          
+                <div class="clr-col-2 align-cent"></div>
+          
+                <div class="clr-col-5">
+                  <div class="card-title text-center">Permissions to Assign</div>
+                  <clr-datagrid
+                    [(clrDgSelected)]="selectedPermissionsToRemove"
+                    *ngIf="permissionsToAssign?.length > 0"
+                  >
+                    <clr-dg-action-bar>
+                      <div class="btn-group">
+                        <clr-dropdown>
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-secondary"
+                            clrDropdownTrigger
+                          >
+                            Remove
+                            <cds-icon shape="caret down"></cds-icon>
+                          </button>
+                          <clr-dropdown-menu clrPosition="bottom-left" *clrIfOpen>
+                            <button
+                              type="button"
+                              clrDropdownItem
+                              (click)="removeAll()"
+                              [disabled]="permissionsToAssign?.length < 1"
+                            >
+                              Remove All
+                            </button>
+                            <button
+                              type="button"
+                              clrDropdownItem
+                              (click)="removeSelected()"
+                              [disabled]="selectedPermissionsToRemove.length < 1"
+                            >
+                              Remove Selected
+                            </button>
+                          </clr-dropdown-menu>
+                        </clr-dropdown>
+                      </div>
+                    </clr-dg-action-bar>
+                    <clr-dg-placeholder
+                      >Permissions to assign will appear here</clr-dg-placeholder
+                    >
+          
+                    <clr-dg-column [clrDgField]="'name'">Name</clr-dg-column>
+          
+                    <clr-dg-row
+                      *clrDgItems="let permission of permissionsToAssign"
+                      [clrDgItem]="permission"
+                    >
+                      <clr-dg-cell>{{ permission.name }}</clr-dg-cell>
+                    </clr-dg-row>
+          
+                    <clr-dg-footer *ngIf="permissionsToAssign?.length > 0">
+                      {{ pagination2.firstItem + 1 }} - {{ pagination2.lastItem + 1 }} of
+                      {{ pagination2.totalItems }} Permissions
+                      <clr-dg-pagination
+                        #pagination2
+                        [clrDgTotalItems]="permissionsToAssign?.length"
+                        [clrDgPageSize]="10"
+                      ></clr-dg-pagination>
+                    </clr-dg-footer>
+                  </clr-datagrid>
+                </div>
+                <br />
+              </div>
+            </div>
+          
+            <div class="card-footer">
+              
+            </div>
+          </div>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+        <button
+        class="btn btn-primary"
+        [disabled]="permissionsToAssign?.length < 1"
+        (click)="onSubmit()"
+        [clrLoading]="btnState$ | async"
+      >
+        Save Permissions
+      </button>
+    </div>
+  </clr-modal>
+  
+
+  

@@ -1,0 +1,34 @@
+<div class="card">
+  <div class="card-block">
+    <h3><cds-icon shape="event" size="28"></cds-icon> Audit Trail</h3>
+    <br />
+    <span> Audits List </span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-block">
+    <div class="limit-height">
+      <div>
+        <clr-button-group>
+          <clr-button class="btn btn-sm" (click)="refresh(true)"
+            ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+          >
+        </clr-button-group>
+      </div>
+    
+    
+      <div class="limit-height">
+        <kyc-audits-list-ui
+        [auditsList]="auditsFacade.allAudits$ | async"
+        [total]="auditsFacade.totalAudits$ | async"
+        [loading]="auditsFacade.loading$ | async"
+        [placeholderMessage]="placeholderMessage"
+        (updatedState)="getAuditList($event)"
+      ></kyc-audits-list-ui>
+      
+      </div>
+    </div>
+  </div>
+</div>
+

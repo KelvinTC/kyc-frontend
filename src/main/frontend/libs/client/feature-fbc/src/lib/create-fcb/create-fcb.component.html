@@ -1,0 +1,14 @@
+<kyc-fcb-form
+  [btnState$]="fcbFacade.btnState$"
+  [title]="'New FCB Search'"
+  [employerIndustriesList]="employerIndustryFacade.allEmployerIndustries$ | async"
+  [loanPurposesList]="loanPurposeFacade.allLoanPurposes$ | async"
+  [occupationClassesList]="occupationClassFacade.allOccupationClasses$ | async"
+  [propertyDensitiesList]="propertyDensityFacade.allPropertyDensities$ | async"
+  [propertyOwnershipsList]="propertyOwnershipFacade.allPropertyOwnerships$ | async"
+  [salariesList]="salaryFacade.allSalaries$ | async"
+  [nationalitiesList]="nationalityFacade.allNationalities$ | async"
+  [searchPurposesList]="searchPurposeFacade.allSearchPurposes$ | async"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-fcb-form>

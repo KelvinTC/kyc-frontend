@@ -1,0 +1,50 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="worldCheckForm" clrLayout="vertical">
+        <clr-input-container>
+          <label>Company Name</label>
+          <input clrInput type="text" formControlName="fullName" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+
+
+
+
+          <clr-select-container>
+            <label>Country</label>
+            <select
+              clrSelect
+              name="nationality"
+              formControlName="nationality"
+              required
+            >
+              <option value="" selected disabled>Select Country</option>
+              <option
+              *ngFor="let country of countriesList | keyvalue"
+              [value]="country.key"
+              >{{ formatText(country.value) | titlecase }}</option
+              >
+            </select>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-select-container> 
+
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(worldCheckForm.value)"
+        [disabled]="worldCheckForm.invalid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

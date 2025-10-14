@@ -1,0 +1,28 @@
+<!-- <div style="margin-top: 20px;">
+
+
+
+    <kyc-user-information-form
+    [btnState$]="usersFacade.btnState$"
+    [user]="userDataService.getUserProfile() | async"
+    (formValue)="usersFacade.updateMyAccount($event)"
+    (updatePassword)="isUpdatePassword = true"
+  ></kyc-user-information-form>
+  
+
+
+
+    <kyc-password-form-ui
+    *ngIf="isUpdatePassword"
+    [btnState$]="usersFacade.btnState$"
+    [passwordPolicy]="passwordPolicyFacade.selectedPasswordPolicy$ | async"
+    (closeModal)="isUpdatePassword = false"
+    (formValue)="updatePassword($event)"
+  >
+  </kyc-password-form-ui>
+  
+
+</div>
+  
+
+ -->

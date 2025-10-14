@@ -1,0 +1,48 @@
+<div class="card" >
+    <div class="card-block">
+      <form [formGroup]="userForm" class="clr-form clr-form-horizontal">   
+        
+        <clr-input-container>
+          <label for="lastName">Name</label>
+          <input clrInput type="text" id="lastName" name="fullName" formControlName="fullName" size="45"/>
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+          <label  for="email">Email</label>
+          <input clrInput id="email" type="email" formControlName="email" size="45" />
+          <clr-control-error>Please enter a valid email</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+          <label  for="mobile">Mobile</label>
+          <input clrInput id="mobile" type="mobile" formControlName="mobile" size="45" />
+          <clr-control-error>Please enter a valid mobile</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+          <label  for="username">Username</label>
+          <input clrInput id="username" type="username" formControlName="username" size="45" />
+          <clr-control-error>Please enter a valid username</clr-control-error>
+        </clr-input-container>
+  
+        <clr-input-container>
+          <label  for="branch">Branch</label>
+          <input clrInput id="branch" type="branch" formControlName="branch" size="45" />
+          <clr-control-error>Please enter a valid branch</clr-control-error>
+        </clr-input-container>
+
+      </form> 
+    </div>
+  
+    <!-- <div class="card-footer" >
+      <button
+        class="btn btn-primary"
+        (click)="formValue.emit(userForm.value)"
+        [clrLoading]="btnState$ | async"
+      >
+        Save Changes
+      </button>
+    </div> -->
+  </div>
+  

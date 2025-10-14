@@ -1,0 +1,115 @@
+<div class="card">
+    <div class="card-block">
+      <div class="clr-row">
+        <div class="clr-col-md-6">
+          <h3><cds-icon shape="world" size="28"></cds-icon> World Check</h3>
+          <br />
+          <span> Search Record </span>
+        </div>
+        <div class="clr-col-md-6">
+          <div style="float: right;margin-top: 10px;">
+            <img 
+            src="assets/images/refinitive-logo.png"
+            style="height: 3rem;"
+          />
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-block">
+      <div class="limit-height">
+        <div>
+          <clr-button-group>
+              <clr-button class="btn btn-sm" (click)="isCreate = true"
+                ><cds-icon shape="search"></cds-icon>&nbsp;Individual Search</clr-button
+              >
+              <clr-button class="btn btn-sm" (click)="isCorporate = true"
+                ><cds-icon shape="search"></cds-icon>&nbsp;Corporate Search</clr-button
+              >
+              <clr-button class="btn btn-sm" (click)="isPassportCheck = true"
+              ><cds-icon shape="search"></cds-icon>&nbsp;Passport Check</clr-button
+            >
+            </clr-button-group>
+      </div>
+      <br>
+        <clr-tabs>
+          <clr-tab>
+            <button clrTabLink>All Searches</button>
+            <clr-tab-content *clrIfActive>
+              <br>
+              <clr-button-group>
+                <clr-button class="btn btn-sm" (click)="refresh(true)"
+                  ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+                >
+              </clr-button-group>
+              <br>
+          
+          
+            <div class="limit-height">
+              <kyc-world-check-list-ui
+              [worldCheckList]="worldCheck$ | async"
+              [total]="total$ | async"
+              [loading]="loading$ | async"
+              (updatedState)="getWorldCheckList($event)"
+              (updateSelected)="updateWorldCheck($event)"
+              (viewSelected)="viewSelected($event)"
+              (activateOngoingScreening)="activateOngoingScreening($event)"
+              (disableOngoingScreening)="disableOngoingScreening($event)"
+          ></kyc-world-check-list-ui>
+            
+            </div>
+              
+            </clr-tab-content>
+          </clr-tab>
+          <clr-tab>
+            <button clrTabLink>Ongoing Screening</button>
+            <clr-tab-content *clrIfActive>
+              <br>
+              <kyc-list-world-check-ongoing></kyc-list-world-check-ongoing>
+
+            </clr-tab-content>
+          </clr-tab>
+          <clr-tab>
+            <button clrTabLink>Passport Check</button>
+            <clr-tab-content *clrIfActive>
+              <br>
+              <kyc-list-passport-check></kyc-list-passport-check>
+
+            </clr-tab-content>
+          </clr-tab>
+        </clr-tabs>
+
+      </div>
+    </div>
+  </div>
+  
+  <kyc-create-world-check
+  *ngIf="isCreate"
+  (closeModal)="$event ? refresh($event) : (isCreate = false)"
+  ></kyc-create-world-check>
+
+  <kyc-corporate-check
+  *ngIf="isCorporate"
+  (closeModal)="$event ? refresh($event) : (isCorporate = false)"
+  ></kyc-corporate-check>
+
+  <kyc-activate-ongoing-screening
+  *ngIf="isActivateOngoingScreeening"
+  [worldCheck]="selectedWorldCheck"
+  (closeModal)="$event ? refresh($event) : (isActivateOngoingScreeening = false)"
+  ></kyc-activate-ongoing-screening>
+
+  <kyc-disable-ongoing-screening
+  *ngIf="isDisableOngoingScreeening"
+  [worldCheck]="selectedWorldCheck"
+  (closeModal)="$event ? refresh($event) : (isDisableOngoingScreeening = false)"
+  ></kyc-disable-ongoing-screening>
+
+  <kyc-create-passport-check
+  *ngIf="isPassportCheck"
+  (closeModal)="$event ? refresh($event) : (isPassportCheck = false)"
+  ></kyc-create-passport-check>

@@ -1,0 +1,8 @@
+<kyc-action-confirmation-form
+  (proceed)="onSubmit()"
+  [btnState$]="worldCheckFacade.btnState$"
+  (closeModal)="closeModal.emit(false)"
+>
+  <span class="action-header">Disable Ongoing Screening</span>
+  <span class="action-message">Are you sure you want to proceed?</span>
+</kyc-action-confirmation-form>

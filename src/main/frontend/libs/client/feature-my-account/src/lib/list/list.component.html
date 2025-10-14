@@ -1,0 +1,31 @@
+<div class="card">
+  <div class="card-block">
+    <h3><cds-icon shape="cog" size="28"></cds-icon> Settings</h3>
+    <br />
+    <button class="btn btn-primary btn-sm" (click)="goBack()">
+      <cds-icon shape="arrow"  style="transform: rotate(270deg);"></cds-icon>
+      Go Back
+  </button>
+  </div>
+</div>
+
+<div >
+  <kyc-user-information-form
+      [btnState$]="usersFacade.btnState$"
+      [user]="userDataService.getUserProfile() | async"
+      (updatePassword)="isUpdatePassword = true"
+    ></kyc-user-information-form>
+    
+  
+  
+  
+      <kyc-password-form-ui
+      *ngIf="isUpdatePassword"
+      [btnState$]="usersFacade.btnState$"
+      [passwordPolicy]="passwordPolicyFacade.selectedPasswordPolicy$ | async"
+      (closeModal)="isUpdatePassword = false"
+      (formValue)="updatePassword($event)"
+    >
+    </kyc-password-form-ui>
+</div>
+

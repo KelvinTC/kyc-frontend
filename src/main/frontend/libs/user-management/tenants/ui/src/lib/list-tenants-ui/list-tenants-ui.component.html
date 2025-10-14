@@ -1,0 +1,51 @@
+<div class="limit-height">
+    <clr-datagrid
+      [clrDgLoading]="loading"
+      (clrDgRefresh)="updatedState.emit($event)"
+    >
+      <clr-dg-column [clrDgField]="'branchName'">Branch</clr-dg-column>
+      <clr-dg-column [clrDgField]="'branchCode'">Branch Code</clr-dg-column>
+      <clr-dg-column [clrDgField]="'createdDate'">Created On</clr-dg-column>
+      <clr-dg-column [clrDgField]="'createdBy'">Created By</clr-dg-column>
+  
+      <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+  
+      <clr-dg-row *ngFor="let tenant of tenantList" >
+        <clr-dg-action-overflow>
+
+          <button class="action-item" (click)="deleteSelected.emit(tenant)">
+            Delete
+          </button>
+        </clr-dg-action-overflow>
+  
+        <clr-dg-cell>{{ tenant?.branchName }}</clr-dg-cell>
+        <clr-dg-cell>{{ tenant?.branchCode }}</clr-dg-cell>
+        <clr-dg-cell
+          >{{ tenant?.createdDate | date }} 
+        </clr-dg-cell>
+        <clr-dg-cell
+          >{{ tenant?.createdBy }} 
+        </clr-dg-cell>
+      </clr-dg-row>
+  
+        <clr-dg-detail *clrIfDetail="let detail">
+        <clr-dg-detail-header>Branch Details</clr-dg-detail-header>
+        <clr-dg-detail-body>
+          <kyc-tenant-details
+          [tenant]="detail"
+          ></kyc-tenant-details>
+        </clr-dg-detail-body>
+      </clr-dg-detail>
+  
+      <clr-dg-footer *ngIf="total > 0">
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+        {{ total }} Branches
+        <clr-dg-pagination
+          #pagination
+          [clrDgTotalItems]="total"
+          [clrDgPageSize]="10"
+        ></clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+  </div>
+  

@@ -1,0 +1,53 @@
+  <clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <ng-container>
+        <div class="clr-row" >
+          <div class="clr-col-12">
+            <span class="clr-control-label">First Line</span>
+          </div>
+          <div class="clr-col">
+            <span>{{  passportCheck.content.split(',')[0] }}</span>
+            <span *ngIf=" passportCheck.content.split(',')[0] === null ||  passportCheck.content.split(',')[0] === undefined"
+              >--</span
+            >
+          </div>
+        </div>
+      </ng-container>
+      <ng-container>
+        <div class="clr-row" >
+          <div class="clr-col-12">
+            <span class="clr-control-label">Second Line</span>
+          </div>
+          <div class="clr-col">
+            <span>{{  passportCheck.content.split(',')[1] }}</span>
+            <span *ngIf=" passportCheck.content.split(',')[1] === null ||  passportCheck.content.split(',')[1] === undefined"
+              >--</span
+            >
+          </div>
+        </div>
+      </ng-container>
+        <ng-container *ngFor="let field of passportCheck | keyvalue">
+            <div class="clr-row" *ngIf="!isHide(field?.key)">
+              <div class="clr-col-4">
+                <span class="clr-control-label">{{
+                  decamelize(field.key) | titlecase
+                }}</span>
+              </div>
+              <div class="clr-col">
+                {{ passportCheck[key] }}
+                <span>{{ field?.value }}</span>
+                <span *ngIf="field?.value === null || field?.value === undefined"
+                  >--</span
+                >
+              </div>
+            </div>
+          </ng-container>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+    </div>
+  </clr-modal>

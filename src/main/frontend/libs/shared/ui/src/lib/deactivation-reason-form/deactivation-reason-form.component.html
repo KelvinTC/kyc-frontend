@@ -1,0 +1,33 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title"><ng-content select=".action-header"></ng-content></h3>
+    <div class="modal-body">
+      <clr-textarea-container
+    >
+      <label>Deactivation Reason</label>
+      <textarea
+        clrTextarea
+        [(ngModel)]="reasonForDeactivation"
+        name="rejection reason"
+        rows="5"
+        cols="50"
+      ></textarea>
+      <clr-control-error>This field is required!</clr-control-error>
+    </clr-textarea-container>
+    <!-- <ng-content select=".action-message"></ng-content> -->
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-danger" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="proceed.emit(reasonForDeactivation)"
+        [disabled]="reasonForDeactivation === ''"
+      >
+        Proceed
+      </button>
+    </div>
+  </clr-modal>
+  

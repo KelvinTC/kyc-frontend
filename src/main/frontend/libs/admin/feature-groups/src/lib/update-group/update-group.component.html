@@ -1,0 +1,7 @@
+<kyc-group-form
+  [btnState$]="groupsFacade.btnState$"
+  [title]="'Update Group'"
+  [group]="selectedGroup"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-group-form>

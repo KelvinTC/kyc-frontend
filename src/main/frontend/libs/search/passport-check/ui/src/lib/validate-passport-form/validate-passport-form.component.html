@@ -1,0 +1,38 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="passportCheckForm" clrLayout="vertical">
+
+        <clr-radio-container clrInline>
+            <label>Do MRZ lines match?</label>
+            <clr-radio-wrapper>
+              <input type="radio" clrRadio name="options" required value="true" formControlName="valid" />
+              <label>Yes</label>
+            </clr-radio-wrapper>
+            <clr-radio-wrapper>
+              <input type="radio" clrRadio name="options" required value="false" formControlName="valid" />
+              <label>No</label>
+            </clr-radio-wrapper>
+            <!-- <clr-control-helper>Helper text</clr-control-helper> -->
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-radio-container>
+          
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(passportCheckForm.get('valid').value)"
+        [disabled]="passportCheckForm.invalid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

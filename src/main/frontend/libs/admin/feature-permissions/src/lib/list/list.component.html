@@ -1,0 +1,24 @@
+<div style="margin-top: 20px;">
+  <clr-button-group>
+    <clr-button class="btn btn-sm" (click)="refresh(true)"
+      ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+    >
+  </clr-button-group>
+  <br />
+  <div class="limit-height">
+    <kyc-permissions-list-ui
+      [permissionsList]="permissionsFacade.allPermissions$ | async"
+      [total]="permissionsFacade.totalPermissions$ | async"
+      [loading]="permissionsFacade.loading$ | async"
+      [placeholderMessage]="placeholderMessage"
+      (updatedState)="getPermissionList($event)"
+      (updateSelected)="updatePermission($event)"
+    ></kyc-permissions-list-ui>
+  </div>
+
+  <kyc-update-permission
+  *ngIf="isUpdate"
+  [permission]="selectedPermission"
+  (closeModal)="refresh($event)"
+></kyc-update-permission>
+</div>

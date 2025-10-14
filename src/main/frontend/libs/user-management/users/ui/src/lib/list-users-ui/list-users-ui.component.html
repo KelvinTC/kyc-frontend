@@ -1,0 +1,57 @@
+<div  class="limit-height">
+    <clr-datagrid
+      [clrDgLoading]="loading"
+      (clrDgRefresh)="updatedState.emit($event)"
+    >
+      <clr-dg-column [clrDgField]="'name'">Name</clr-dg-column>
+      <clr-dg-column [clrDgField]="'email'">Email</clr-dg-column>
+      <clr-dg-column [clrDgField]="'username'">Username</clr-dg-column>
+      <clr-dg-column [clrDgField]="'mobile'">Mobile</clr-dg-column>
+  
+      <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+  
+      <clr-dg-row *ngFor="let user of userList" [clrDgItem]="user" >
+        <clr-dg-action-overflow>
+          <button
+            class="action-item"
+            (click)="updateSelected.emit(user)"
+          >
+            Update
+          </button>
+          <button
+            class="action-item"
+            (click)="deregisterSelected.emit(user)"
+          >
+            De-register
+          </button>
+        </clr-dg-action-overflow>
+  
+        <clr-dg-cell>{{ user?.name }}</clr-dg-cell>
+        <clr-dg-cell>{{ user?.email }}</clr-dg-cell>
+        <clr-dg-cell>{{ user?.username }}</clr-dg-cell>
+        <clr-dg-cell>{{ user?.mobile }}</clr-dg-cell>
+  
+
+      </clr-dg-row>
+  
+        <clr-dg-detail *clrIfDetail="let detail">
+        <clr-dg-detail-header>User Details</clr-dg-detail-header>
+        <clr-dg-detail-body>
+          <kyc-user-details
+            [user]="detail"
+          ></kyc-user-details>
+        </clr-dg-detail-body>
+      </clr-dg-detail>
+  
+      <clr-dg-footer *ngIf="total > 0">
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+        {{ total }} Users
+        <clr-dg-pagination
+          #pagination
+          [clrDgTotalItems]="total"
+          [clrDgPageSize]="10"
+        ></clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+  </div>
+  

@@ -1,0 +1,6 @@
+<kyc-loan-purpose-form
+  [btnState$]="entityFacade.btnState$"
+  [title]="'Create New Loan Purpose'"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-loan-purpose-form>

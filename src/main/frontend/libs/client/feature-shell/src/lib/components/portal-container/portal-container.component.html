@@ -1,0 +1,71 @@
+<clr-main-container>
+    <clr-header class="header-6">
+      <div class="branding">
+        <a routerLink="/dashboard" class="logo-and-title">
+            <!-- Design for Interaction Guide -->
+            <!-- <cds-icon shape="shopping-cart"></cds-icon> -->
+            <img src="assets/images/zb-logo.png" class="logo" alt="ZB Logo" />
+            <span id="title_message" class="title" style="margin-left: 10px;">Due Diligence Portal</span>
+        </a>
+    </div>
+        <div class="header-actions">
+          
+          <clr-dropdown>
+            <button
+              class="nav-text"
+              clrDropdownTrigger
+              aria-label="open user profile"
+            >
+            <cds-icon shape="user"></cds-icon>
+            <cds-icon shape="angle" direction="down"></cds-icon>
+            <!-- <cds-icon shape="user"></cds-icon>
+          <span class="nav-text">username</span> -->
+              <!-- <cds-icon shape="angle" direction="down"></cds-icon> -->
+            </button>
+            <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
+              <a clrDropdownItem (click)="goToMyAccount()">My Account</a>
+              <a clrDropdownItem (click)="authFacade.logout()">Log out</a>
+            </clr-dropdown-menu>
+          </clr-dropdown>
+    
+        </div>
+    </clr-header>
+  
+  <div class="content-container">
+      <div class="content-area">
+        <router-outlet></router-outlet>
+        </div>
+         
+        <clr-vertical-nav [clr-nav-level]="2" [clrVerticalNavCollapsible]="demoCollapsible">
+          <a clrVerticalNavLink routerLinkActive="active" routerLink="./dashboard">
+            <cds-icon shape="home" clrVerticalNavIcon></cds-icon>
+            Dashboard
+          </a>
+          <a clrVerticalNavLink routerLinkActive="active" routerLink="./e-gov">
+            <cds-icon shape="info-circle" clrVerticalNavIcon></cds-icon>
+            E-Gov
+          </a>
+          <a clrVerticalNavLink routerLinkActive="active" routerLink="./fcb">
+            <cds-icon shape="bank" clrVerticalNavIcon></cds-icon>
+            FCB
+          </a>
+          <a clrVerticalNavLink routerLinkActive="active" routerLink="./world-check">
+            <cds-icon shape="world" clrVerticalNavIcon></cds-icon>
+            World Check
+          </a>
+          <!-- <a clrVerticalNavLink routerLinkActive="active" routerLink="./passport-check">
+            <cds-icon shape="details" clrVerticalNavIcon></cds-icon>
+            Passport Check
+          </a> -->
+          
+
+          <!-- <a clrVerticalNavLink routerLinkActive="active" routerLink="./audit-trail">
+            <cds-icon shape="calendar" clrVerticalNavIcon></cds-icon>
+            Audit Trail
+          </a> -->
+
+        </clr-vertical-nav>
+  
+    </div>
+  
+  </clr-main-container>

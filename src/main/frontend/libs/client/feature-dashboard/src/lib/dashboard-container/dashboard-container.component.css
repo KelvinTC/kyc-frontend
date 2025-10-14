@@ -1,0 +1,25 @@
+.card{
+    border-radius: 1em;
+}
+
+td{
+    vertical-align: middle;
+}
+
+.card-media-description{
+    text-align: right;
+    width: 100%;
+}
+
+.card-media-text{
+    font-size: large;
+}
+
+caption{
+    font-size: larger;
+    margin-top: -20px;
+}
+
+cursor{
+    cursor: pointer;
+}

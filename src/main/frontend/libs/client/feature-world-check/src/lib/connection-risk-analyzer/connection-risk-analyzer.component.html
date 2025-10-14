@@ -1,0 +1,46 @@
+<div class="card">
+    <div class="card-block">
+        <div class="clr-row">
+            <div class="clr-col-md-6">
+                <h3>
+                    <cds-icon shape="world" size="28" style="margin-top: -4px;" ></cds-icon> Connections For: {{selectedResult.matchedTerm}}
+                </h3>
+                <br />
+                <button class="btn btn-primary btn-sm" (click)="goBack()">
+                    <cds-icon shape="arrow"  style="transform: rotate(270deg);"></cds-icon>
+                    Go Back
+                </button>
+            </div>
+            <div class="clr-col-md-6">
+              <div style="float: right;margin-top: 10px;">
+                <img 
+                src="assets/images/refinitive-logo.png"
+                style="height: 3rem;"
+              />
+              </div>
+            </div>
+            
+          </div>
+    </div>
+</div>
+
+
+<div class="card">
+    <div class="card-block">
+        <kyc-connection-analyzer-ui
+        [worldCheckProfile]="worldCheckProfileFacade.selectedWorldCheckRelationship$ | async"
+        [name]=" selectedResult?.matchedTerm"
+        [worldCheckResult]="selectedResult"
+        ></kyc-connection-analyzer-ui> 
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+

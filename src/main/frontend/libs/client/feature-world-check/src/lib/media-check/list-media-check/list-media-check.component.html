@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="card-block">
+    <div class="clr-row">
+      <div class="clr-col-md-6">
+        <h3><cds-icon shape="eye" size="28"></cds-icon> Media Check</h3>
+        <br />
+        <button class="btn btn-primary btn-sm" (click)="goBack()">
+          <cds-icon shape="arrow" style="transform: rotate(270deg)"></cds-icon>
+          Go Back
+        </button>
+      </div>
+      <div class="clr-col-md-6">
+        <div style="float: right; margin-top: 10px">
+          <img src="assets/images/refinitive-logo.png" style="height: 3rem" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-block">
+    <div class="limit-height">
+      <br />
+      <div class="limit-height">
+        <kyc-media-check-list-ui
+          [mediaCheckList]="mediaCheck$ | async"
+          [total]="total$ | async"
+          [loading]="loading$ | async"
+          (updatedState)="getMediaCheckList($event)"
+          (viewSelected)="viewSelected($event)"
+        ></kyc-media-check-list-ui>
+      </div>
+    </div>
+  </div>
+</div>

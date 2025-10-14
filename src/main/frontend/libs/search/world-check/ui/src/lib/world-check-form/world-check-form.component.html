@@ -1,0 +1,73 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="worldCheckForm" clrLayout="vertical">
+        <clr-input-container>
+          <label>Name</label>
+          <input clrInput type="text" name="fullName" formControlName="fullName" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+
+        <clr-date-container>
+            <label>Date Of Birth</label>
+            <input type="date" clrDate name="dateOfBirth" formControlName="dateOfBirth" />
+          </clr-date-container>
+
+
+          <clr-select-container>
+            <label>Nationality</label>
+            <select
+              clrSelect
+              name="nationality"
+              formControlName="nationality"
+              required
+            >
+              <option value="" selected disabled>Select Nationality</option>
+              <option
+              *ngFor="let country of countriesList | keyvalue"
+              [value]="country.key"
+              >{{ formatText(country.value) | titlecase }}</option
+              >
+            </select>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-select-container>
+
+          <clr-select-container>
+            <label>Gender</label>
+            <select
+              clrSelect
+              name="gender"
+              formControlName="gender"
+              required
+            >
+              <option value="" selected disabled>Select Gender</option>
+              <option
+              *ngFor="let gender of gendersList"
+              [value]="gender"
+              >{{ formatText(gender) | titlecase }}</option
+              >
+            </select>
+            <clr-control-error>This field is required!</clr-control-error>
+          </clr-select-container>
+
+  
+
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(worldCheckForm.value)"
+        [disabled]="worldCheckForm.invalid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

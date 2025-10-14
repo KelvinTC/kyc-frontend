@@ -1,0 +1,14 @@
+<clr-button-group>
+  <clr-button class="btn btn-sm" (click)="refresh(true)"
+    ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+  >
+</clr-button-group>
+<div class="limit-height">
+    <kyc-e-gov-batches-list-ui
+    [eGovList]="eGov$ | async"
+    [total]="total$ | async"
+    [loading]="loading$ | async"
+    (updatedState)="getEGovBatchesList($event)"
+    (updateSelected)="updateEGov($event)"
+></kyc-e-gov-batches-list-ui>
+  </div>

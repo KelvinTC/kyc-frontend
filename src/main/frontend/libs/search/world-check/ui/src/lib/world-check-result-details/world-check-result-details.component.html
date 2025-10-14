@@ -1,0 +1,12 @@
+<table class="table table-vertical">
+  <tbody>
+    <tr *ngFor="let field of worldCheckResult | keyvalue">
+      <th *ngIf="!isHide(field?.key)" style="width: 40%">
+        {{ decamelize(field.key) | titlecase }}
+      </th>
+      <td *ngIf="!isHide(field?.key)" style="width: 60%">
+        {{ field?.value }}
+      </td>
+    </tr>
+  </tbody>
+</table>

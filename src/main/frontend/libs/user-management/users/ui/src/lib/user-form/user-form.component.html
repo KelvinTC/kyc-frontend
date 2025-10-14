@@ -1,0 +1,91 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="userForm" clrLayout="vertical">
+  
+        <clr-input-container>
+          <label>Name</label>
+          <input clrInput type="text" name="name" formControlName="name" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+   
+        <clr-input-container>
+          <label>Email</label>
+          <input clrInput type="email" formControlName="email" size="45" />
+          <clr-control-error *ngIf="userForm.get('email').errors?.required"
+            >Field is required</clr-control-error
+          >
+          <clr-control-error *ngIf="userForm.get('email').errors?.email"
+            >Please enter a valid email</clr-control-error
+          >
+        </clr-input-container>
+
+        <clr-input-container>
+          <label>Mobile</label>
+          <input clrInput type="text" name="mobile" formControlName="mobile" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+          <label>Username</label>
+          <input clrInput type="text" name="username" formControlName="username" size="45" />
+          <clr-control-error>Field is required</clr-control-error>
+        </clr-input-container>
+
+        <clr-select-container>
+          <label>Branch</label>
+          <select
+            clrSelect
+            name="options"
+            formControlName="branchCode"
+            required
+          >
+            <option value="" selected disabled>Select Branch</option>
+            <option
+            *ngFor="let branch of allBranches$ | async"
+            [value]="branch.branchCode"
+            >{{ formatText(branch.branchName) | titlecase }}</option
+            >
+          </select>
+          <clr-control-error>This field is required!</clr-control-error>
+        </clr-select-container>
+
+        <clr-select-container>
+          <label>Role</label>
+          <select
+            clrSelect
+            name="options"
+            formControlName="roles"
+            required
+          >
+            <option value="" selected disabled>Select Role</option>
+            <option
+            *ngFor="let role of allRoles$ | async"
+            [value]="role.id"
+            >{{ formatText(role.name) | titlecase }}</option
+            >
+          </select>
+          <clr-control-error>This field is required!</clr-control-error>
+        </clr-select-container>
+  
+
+
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(userForm.value)"
+        [disabled]="!userForm.valid"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

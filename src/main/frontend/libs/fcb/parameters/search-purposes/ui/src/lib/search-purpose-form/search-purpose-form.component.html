@@ -1,0 +1,34 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">{{ title }}</h3>
+    <div class="modal-body">
+      <form clrForm [formGroup]="entityForm" clrLayout="vertical">
+        <clr-input-container>
+          <label>Value</label>
+          <input type="text" clrInput name="value" formControlName="value" size="40" />
+          <clr-control-error>This field is required</clr-control-error>
+        </clr-input-container>
+
+        <clr-input-container>
+            <label>Description</label>
+            <input type="text" clrInput name="description" formControlName="description" size="40" />
+            <clr-control-error>This field is required</clr-control-error>
+          </clr-input-container>
+  
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [clrLoading]="btnState$ | async"
+        (click)="formValue.emit(entityForm.value)"
+      >
+        Submit
+      </button>
+    </div>
+  </clr-modal>
+  

@@ -1,0 +1,6 @@
+<kyc-occupation-class-form
+  [btnState$]="entityFacade.btnState$"
+  [title]="'Create New Occupation Class'"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-occupation-class-form>

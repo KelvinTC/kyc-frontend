@@ -1,0 +1,7 @@
+<kyc-salary-form
+  [btnState$]="entityFacade.btnState$"
+  [title]="'Update Salary'"
+  [entity]="selectedEntity"
+  (closeModal)="closeModal.emit($event)"
+  (formValue)="onSubmit($event)"
+></kyc-salary-form>

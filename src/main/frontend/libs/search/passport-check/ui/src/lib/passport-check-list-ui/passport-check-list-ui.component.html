@@ -1,0 +1,71 @@
+<div class="limit-height">
+    <clr-datagrid
+      [clrDgLoading]="loading"
+      (clrDgRefresh)="updatedState.emit($event)"
+    >
+    <clr-dg-column [clrDgField]="'createdDate'">Date</clr-dg-column>
+      <clr-dg-column [clrDgField]="'givenName'">Given Name</clr-dg-column>
+      <clr-dg-column [clrDgField]="'lastName'">LastName</clr-dg-column>
+      <clr-dg-column [clrDgField]="'gender'">Gender</clr-dg-column>
+      <clr-dg-column [clrDgField]="'dateOfBirth'">Date Of Birth</clr-dg-column>
+      <clr-dg-column [clrDgField]="'nationality'"
+        >Nationality</clr-dg-column
+      >
+      <clr-dg-column [clrDgField]="'identificationNumber'"
+        >Identification Number</clr-dg-column
+      >
+      <clr-dg-column [clrDgField]="'Date Of Expiry'">Date Of Expiry</clr-dg-column>
+      <clr-dg-column [clrDgField]="'valid'">Valid?</clr-dg-column>
+  
+      <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+  
+      <clr-dg-row *ngFor="let passportCheck of passportCheckList" [clrDgItem]="passportCheck">
+        <clr-dg-action-overflow>
+
+          <button class="action-item" (click)="viewSelected.emit(passportCheck)">
+            View More
+          </button>
+          <button class="action-item" (click)="printSelected.emit(passportCheck)">
+            Print
+          </button>
+          <button class="action-item" (click)="downloadSelected.emit(passportCheck)">
+            Download
+          </button>
+          <button class="action-item" (click)="validateSelected.emit(passportCheck)">
+            Validate
+          </button>
+
+        </clr-dg-action-overflow>
+        <clr-dg-cell
+        >{{ passportCheck?.createdDate  }} <span *ngIf="!passportCheck?.createdDate">-</span></clr-dg-cell
+      >
+        <clr-dg-cell>{{ passportCheck?.givenName }}</clr-dg-cell>
+        <clr-dg-cell>{{ passportCheck?.lastName }}</clr-dg-cell>
+        <clr-dg-cell>{{ passportCheck?.gender }}</clr-dg-cell>
+        <clr-dg-cell>{{ passportCheck?.dateOfBirth }}</clr-dg-cell>
+        <clr-dg-cell>{{ passportCheck?.nationality }}</clr-dg-cell>
+        <clr-dg-cell>{{ passportCheck?.identificationNumber }}</clr-dg-cell>
+        <clr-dg-cell>{{ passportCheck?.dateOfExpiry }}</clr-dg-cell>
+        <clr-dg-cell><span *ngIf="passportCheck?.valid">Valid</span><span *ngIf="!passportCheck?.valid">---</span></clr-dg-cell>
+
+      </clr-dg-row>
+
+      <!-- <clr-dg-detail *clrIfDetail="let detail">
+        <clr-dg-detail-header>Passport Check Details</clr-dg-detail-header>
+        <clr-dg-detail-body>
+          <kyc-passport-check-details
+          [passportCheck]="detail"
+          ></kyc-passport-check-details>
+        </clr-dg-detail-body>
+      </clr-dg-detail> -->
+  
+      <clr-dg-footer *ngIf="total > 0">
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+        {{ total }} Results
+        <clr-dg-pagination
+          #pagination
+          [clrDgTotalItems]="total"
+        ></clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+  </div>

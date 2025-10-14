@@ -1,0 +1,34 @@
+<clr-modal [(clrModalOpen)]="opened" [clrModalClosable]="false">
+    <h3 class="modal-title">Upload Batch</h3>
+    <div class="modal-body">
+      <form clrLayout="vertical">
+        <div class="card-title">Select CSV File</div>
+        <ng-container>
+          <br />
+          <input
+            #csvFile
+            type="file"
+            (change)="fileChange($event)"
+            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+          />
+          <br />
+        </ng-container>
+      </form>
+    </div>
+  
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="closeModal.emit()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="!file"
+        [clrLoading]="btnState$ | async"
+        (click)="onSubmit()"
+      >
+        Save
+      </button>
+    </div>
+  </clr-modal>
+  

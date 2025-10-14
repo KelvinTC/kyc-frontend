@@ -1,0 +1,12 @@
+<kyc-group-permissions-list-ui
+[groupPermissionsList]="
+  groupPermissionsFacade.allGroupPermissions$ | async
+"
+[total]="(groupPermissionsFacade.allGroupPermissions$ | async)?.length"
+[loading]="groupPermissionsFacade.loading$ | async"
+[deleteBtnState$]="groupPermissionsFacade.btnState$"
+[title]="selectedGroup.name.replace('_',' ')"
+(deleteSelected)="groupPermissionsFacade.deleteGroupPermissions($event)"
+(assignPermissions)="assignGroupPermissions($event)"
+(closeModal)="closeModal.emit()"
+></kyc-group-permissions-list-ui>

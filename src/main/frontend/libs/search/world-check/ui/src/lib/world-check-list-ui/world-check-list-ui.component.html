@@ -1,0 +1,67 @@
+<div class="limit-height">
+    <clr-datagrid
+      [clrDgLoading]="loading"
+      (clrDgRefresh)="updatedState.emit($event)"
+    >
+    <clr-dg-column [clrDgField]="'createdDate'">Date</clr-dg-column>
+      <clr-dg-column [clrDgField]="'fullName'">Name</clr-dg-column>
+      <clr-dg-column [clrDgField]="'entityType'">Type</clr-dg-column>
+      <clr-dg-column [clrDgField]="'createdBy'">Created By</clr-dg-column>
+      <clr-dg-column [clrDgField]="'createdDate'">Created on</clr-dg-column>
+      <clr-dg-column [clrDgField]="'lastModifiedBy'"
+        >Last Modified By</clr-dg-column
+      >
+      <clr-dg-column [clrDgField]="'lastModifiedDate'"
+        >Last Modified on</clr-dg-column
+      >
+  
+      <clr-dg-placeholder>{{ placeholderMessage }}</clr-dg-placeholder>
+  
+      <clr-dg-row *ngFor="let worldCheck of worldCheckList" [clrDgItem]="worldCheck">
+        <clr-dg-action-overflow>
+          <button class="action-item" *ngIf="!worldCheck.ongoingScreening" (click)="activateOngoingScreening.emit(worldCheck)">
+            Activate Ongoing Screening
+          </button>
+          <button class="action-item" *ngIf="worldCheck.ongoingScreening" (click)="disableOngoingScreening.emit(worldCheck)">
+            Disable Ongoing Screening
+          </button>
+          <!-- <button class="action-item" (click)="downloadSelected.emit(worldCheck)">
+            Download
+          </button> -->
+          <button class="action-item" (click)="viewSelected.emit(worldCheck)">
+            View More
+          </button>
+
+        </clr-dg-action-overflow>
+        <clr-dg-cell
+        >{{ worldCheck?.createdDate  }} <span *ngIf="!worldCheck?.createdDate">-</span></clr-dg-cell
+      >
+        <clr-dg-cell>{{ worldCheck?.fullName }}</clr-dg-cell>
+        <clr-dg-cell>{{ worldCheck?.entityType }}</clr-dg-cell>
+        <clr-dg-cell>{{ worldCheck?.createdBy }} <span *ngIf="!worldCheck?.createdBy">-</span></clr-dg-cell>
+        <clr-dg-cell
+          >{{ worldCheck?.createdDate }}
+          <span *ngIf="!worldCheck?.createdDate">-</span>
+        </clr-dg-cell>
+        <clr-dg-cell
+          >{{ worldCheck?.lastModifiedBy }}
+          <span *ngIf="!worldCheck?.lastModifiedBy">-</span></clr-dg-cell
+        >
+        <clr-dg-cell
+          >{{ worldCheck?.lastModifiedDate | date }}
+          <span *ngIf="!worldCheck?.lastModifiedDate">-</span></clr-dg-cell
+        >
+      </clr-dg-row>
+
+
+  
+      <clr-dg-footer *ngIf="total > 0">
+        {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of
+        {{ total }} Results
+        <clr-dg-pagination
+          #pagination
+          [clrDgTotalItems]="total"
+        ></clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+  </div>

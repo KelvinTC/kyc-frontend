@@ -1,0 +1,12 @@
+
+  
+  <kyc-group-permissions-form
+    [btnState$]="groupPermissionsFacade.btnState$ | async"
+    [unassignedPermissions]="
+      groupPermissionsFacade.unassignedPermissions$ | async
+    "
+    [title]="selectedGroup.name.replace('_',' ')"
+    (formValue)="onSubmit($event)"
+    (closeModal)="closeModal.emit()"
+  ></kyc-group-permissions-form>
+  

@@ -1,0 +1,66 @@
+<div class="card">
+  <div class="card-block">
+    <div class="clr-row">
+      <div class="clr-col-md-6">
+        <h3>
+          <cds-icon shape="world" size="28" style="margin-top: -4px"></cds-icon>
+          World Check Case Results
+        </h3>
+        <br />
+        <button class="btn btn-primary btn-sm" (click)="goBack()">
+          <cds-icon shape="arrow" style="transform: rotate(270deg)"></cds-icon>
+          Go Back
+        </button>
+      </div>
+      <div class="clr-col-md-6">
+        <div style="float: right; margin-top: 10px">
+          <img src="assets/images/refinitive-logo.png" style="height: 3rem" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-block">
+    <clr-button-group>
+      <clr-button
+        class="btn btn-sm"
+        *ngIf="selectedCase?.wcResult[0]?.resolution === 'UNRESOLVED'"
+        (click)="isResolve = true"
+        ><cds-icon shape="check"></cds-icon>&nbsp;Resolve Case</clr-button
+      >
+      <clr-button class="btn btn-sm" (click)="generatePDF('download')"
+        ><cds-icon shape="download"></cds-icon>&nbsp;Download</clr-button
+      >
+      <clr-button class="btn btn-sm" (click)="generatePDF('print')"
+        ><cds-icon shape="printer"></cds-icon>&nbsp;Print</clr-button
+      >
+      <clr-button class="btn btn-sm" (click)="viewMediaCheck()"
+        ><cds-icon shape="eye"></cds-icon>&nbsp;Media Check</clr-button
+      >
+    </clr-button-group>
+    <br />
+    <div class="limit-height">
+      <kyc-world-check-details
+        [worldCheck]="selectedCase"
+        (viewSelected)="viewSelected($event)"
+        (resolveSelected)="resolveSelected($event)"
+      ></kyc-world-check-details>
+    </div>
+  </div>
+</div>
+
+<kyc-resolve-case
+  *ngIf="isResolve"
+  (closeModal)="$event ? refresh($event) : (isResolve = false)"
+>
+</kyc-resolve-case>
+
+<kyc-resolve-result
+  *ngIf="isResolveSelected"
+  [caseResult]="selectedResult"
+  [worldCheck]="selectedCase"
+  (closeModal)="$event ? refresh($event) : (isResolveSelected = false)"
+>
+</kyc-resolve-result>

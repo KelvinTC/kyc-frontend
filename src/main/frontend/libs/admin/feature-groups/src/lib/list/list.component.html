@@ -1,0 +1,53 @@
+<div style="margin-top: 20px;">
+    <clr-button-group>
+        <clr-button class="btn btn-sm" (click)="isCreate = true"
+          ><cds-icon shape="plus"></cds-icon>&nbsp;Create</clr-button
+        >
+        <clr-button class="btn btn-sm" (click)="refresh(true)"
+          ><cds-icon shape="refresh"></cds-icon>&nbsp;Refresh</clr-button
+        >
+      </clr-button-group>
+      <br />
+      <div class="limit-height">
+        <kyc-groups-list-ui
+          [groupsList]="groupsFacade.allGroups$ | async"
+          [total]="groupsFacade.totalGroups$ | async"
+          [loading]="groupsFacade.loading$ | async"
+          [placeholderMessage]="placeholderMessage"
+          (updatedState)="getGroupList($event)"
+          (updateSelected)="updateGroup($event)"
+          (viewGroupPermissions)="viewGroupPermissions($event)"
+          (deleteSelected)="deleteGroup($event)"
+        ></kyc-groups-list-ui>
+      </div>
+</div>
+
+<kyc-create-group
+  *ngIf="isCreate"
+  (closeModal)="refresh($event)"
+></kyc-create-group>
+
+<kyc-update-group
+  *ngIf="isUpdate"
+  [selectedGroup]="selectedGroup"
+  (closeModal)="refresh($event)"
+></kyc-update-group>
+
+<kyc-delete-group
+  *ngIf="isDelete"
+  [selectedGroup]="selectedGroup"
+  (closeModal)="refresh($event)"
+></kyc-delete-group>
+
+<kyc-view-permisiions
+  *ngIf="isViewPermissions"
+  [selectedGroup]="selectedGroup"
+  (assignPermissions)="assignGroupPermissions($event)"
+  (closeModal)="refresh($event)"
+></kyc-view-permisiions>
+
+<kyc-add-permissions
+  *ngIf="isAssignPermissions"
+  (closeModal)="refresh($event)"
+  [selectedGroup]="selectedGroup"
+></kyc-add-permissions>
